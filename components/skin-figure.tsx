@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { createFigure } from "@/lib/skin";
 
@@ -24,6 +25,7 @@ export function SkinFigure() {
   const drag = useRef<{ x: number; y: number; turn: number; moved: boolean } | null>(null);
   const [brush, setBrush] = useState(0);
   const [dirty, setDirty] = useState(false);
+  const [flat, setFlat] = useState(false); // 瀏覽器不支援 WebGL 時改放靜態圖
 
   useEffect(() => {
     const el = canvas.current!;
@@ -54,7 +56,7 @@ export function SkinFigure() {
     };
     const watch = new ResizeObserver(fit);
 
-    const img = new Image();
+    const img = new window.Image();
     img.onload = () => {
       if (gone) return;
       const c = document.createElement("canvas");
@@ -62,6 +64,7 @@ export function SkinFigure() {
       const ctx = c.getContext("2d")!;
       ctx.drawImage(img, 0, 0);
       figure.current = createFigure(el, ctx.getImageData(0, 0, 64, 64));
+      if (!figure.current) return setFlat(true);
       watch.observe(el);
     };
     img.src = "/skin.png";
@@ -119,6 +122,11 @@ export function SkinFigure() {
     setDirty(false);
   };
 
+  if (flat) return (
+    <div className="figure">
+      <Image src="/avatar.webp" alt="張訓豪的 Minecraft 角色" fill sizes="(min-width: 860px) 45vw, 100vw" />
+    </div>
+  );
   return (
     <>
       <div className="figure">
