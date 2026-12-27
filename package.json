@@ -9,8 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource-variable/chiron-goround-tc": "^6.0.0",
     "@fontsource-variable/noto-sans-tc": "^6.0.0",
-    "@fontsource/wdxl-lubrifont-tc": "^6.0.0",
     "@vercel/blob": "^2.3.3",
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/xterm": "^6.0.0",

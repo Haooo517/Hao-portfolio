@@ -23,7 +23,9 @@ npm run dev
 | 首頁文案      | `app/page.tsx`                 |
 | 自我介紹      | `app/about/page.tsx`           |
 | 履歷 PDF      | 把檔案放到 `public/resume.pdf` |
-| 像素頭像      | `lib/pixel-face.ts`（小圖示 `app/icon.svg`、關於頁 `public/avatar.svg`） |
+| 首頁角色      | 換掉 `public/skin.png`（64 × 64 皮膚檔）；畫法在 `lib/skin.ts`，靜態圖是 `public/avatar.webp` |
+| 經歷          | `lib/timeline.ts`              |
+| 簽到系統展示  | `public/demos/check-in/`，假資料在 `mock.js` |
 | OG 分享圖     | `app/opengraph-image.png`      |
 
 ## /files 雲端硬碟（Vercel Blob）

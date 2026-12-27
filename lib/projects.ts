@@ -32,17 +32,15 @@ export type Project = {
   gallery?: { src: string; alt: string; width: number; height: number }[];
 };
 
-export type Kind = "game" | "app" | "web" | "research" | "language";
+export type Kind = "game" | "app" | "web";
 
 export const kinds: { id: Kind; label: string }[] = [
   { id: "app", label: "App 與工具" },
   { id: "game", label: "遊戲與地圖" },
   { id: "web", label: "網頁" },
-  { id: "research", label: "AI 與研究" },
-  { id: "language", label: "語言與教學" },
 ];
 
-// 陣列順序就是顯示順序。
+// 陣列順序就是顯示順序。只放點得開、看得到的東西；其他的寫在 lib/timeline.ts。
 export const projects: Project[] = [
   {
     slug: "c-lock-in",
@@ -117,10 +115,11 @@ export const projects: Project[] = [
     thumb: "/work/check-in-thumb.webp",
     kind: "web",
     name: "新生簽到系統",
-    summary: "新生報學號就完成簽到，工作人員在後台同步看人數。這裡放的是可以自己玩的版本。",
+    summary: "新生報學號就完成簽到，工作人員在後台同步看人數。前台後台都可以自己玩玩看。",
     description: [
       "給新生活動用的簽到網頁：新生自己輸入學號就完成，工作人員在後台管理，中英文都能切換。",
-      "正式版會用到真的名單，所以不放上來。這頁是重新做的展示版，名單全是編的，也不連資料庫，放心亂按。",
+      "新生除了簽到，還能排課程志願序；後台則有各學系的到場人數、用餐統計、請假和離營紀錄、課程分發，以及每 30 秒換一次的簽到 QR Code。",
+      "上面就是原本的程式，前台和後台都能操作。只有名單和課程是編的，資料存在你自己的瀏覽器裡，不會送到任何地方，放心亂按。",
     ],
     tech: ["React", "Vite"],
     demo: "/projects/check-in",
@@ -135,10 +134,10 @@ export const projects: Project[] = [
     summary: "你正在看的這個網站，2026 年底整個重做過。",
     description: [
       "想找一個地方把以前到現在做的東西整理在一起，順便試試看最新版的 Next.js 16 跟 Tailwind v4。整體採 App Router + 純檔案管理，作品列表、時間軸、聯絡方式全都是 TypeScript 檔案，改一行 push 上去就重新部署，不用後台、不用資料庫。",
-      "第二版把第一版的黑底光暈全部拿掉，改成大面積的橘色。頭像就是我在 Minecraft 裡的角色，從皮膚檔一格一格搬過來的，你也可以直接在上面改方塊。",
+      "第二版把第一版的黑底光暈全部拿掉，改成大面積的橘色。首頁那個人就是我在 Minecraft 裡的角色，直接讀皮膚檔，用 WebGL 一格一格搭起來的。你可以把他轉一圈，也可以改掉他身上的方塊。",
       "整個 repo 設計成「我會持續更新」的形式：新作品只要在 projects.ts 加一筆，就會自動出現在列表跟個別頁。",
     ],
-    tech: ["TypeScript", "Next.js", "Tailwind CSS"],
+    tech: ["TypeScript", "Next.js", "Tailwind CSS", "WebGL"],
     github: "https://github.com/Haooo517/Hao-portfolio",
     year: 2026,
   },
@@ -361,174 +360,10 @@ export const projects: Project[] = [
       "支援單選、多選、混合題和填空題，邊打邊自動存檔，最後直接列印或存成 PDF。",
     ],
     tech: ["HTML", "CSS", "JavaScript"],
+    demo: "/demos/gsat-paper/index.html",
+    cover: "/work/gsat-paper.webp",
+    coverAspect: "1440/900",
     year: 2026,
-  },
-  {
-    slug: "algorithm-drill",
-    kind: "web",
-    name: "高等演算法填空練習",
-    summary: "把定義和證明隨機挖空，練到真的寫得出來。",
-    description: [
-      "準備高等演算法期末考的時候，發現自己看得懂證明，闔上講義卻寫不出來。所以做了這個練習頁：每次隨機挖掉不同的地方，挖多挖少可以自己調，也能整份攤開來對。",
-    ],
-    tech: ["HTML", "JavaScript", "KaTeX"],
-    year: 2026,
-  },
-  {
-    slug: "variety",
-    kind: "game",
-    name: "Variety",
-    summary: "隔了幾年，用資料包重新開始做的 Minecraft 地圖。",
-    description: [
-      "以前做地圖靠的是一格一格的指令方塊，現在改用資料包寫，終於可以像寫程式一樣整理邏輯。還在做，做完會放上來給大家玩。",
-    ],
-    tech: ["Minecraft", "Datapack"],
-    year: 2026,
-    note: "製作中。",
-  },
-  {
-    slug: "audio-llm",
-    kind: "research",
-    name: "讓語言模型聽懂音樂",
-    summary: "研究怎麼微調音訊語言模型，讓它靠耳朵回答，而不是靠選項猜。",
-    description: [
-      "現在有些語言模型可以直接吃音訊，你可以放一首歌問它曲風、樂器或情緒。問題是它答對的時候，不一定真的聽了：有些題目光看選項就猜得到。",
-      "我在做的是用小規模的微調（LoRA）改善這件事，再用專門設計過干擾選項的音樂理解題庫檢查它有沒有真的進步。",
-    ],
-    tech: ["PyTorch", "LoRA", "Audio LLM"],
-    year: 2026,
-    note: "研究還在進行，方法和結果之後再補上。",
-  },
-  {
-    slug: "visa",
-    kind: "research",
-    name: "空拍與地面的行人重識別",
-    summary: "重現 CVPR 2026 的 ViSA 論文，再試著往上改。",
-    description: [
-      "同一個人從無人機往下拍，和從路邊監視器平視拍，看起來差很多。這類研究要讓模型在兩種視角之間認出是同一個人。",
-      "這是電腦視覺的小組專題：先把 ViSA 這篇論文的訓練流程跑起來、對照原本的結果，再調整方法看能不能更好。原始方法和程式碼屬於論文作者。",
-    ],
-    tech: ["PyTorch", "Vision Transformer"],
-    github: "https://github.com/Haooo517/ViSA_cvfinal",
-    year: 2026,
-  },
-  {
-    slug: "car-damage",
-    kind: "research",
-    name: "車體損傷偵測",
-    summary: "不教模型什麼叫刮痕，只讓它記住每台車原本的樣子。",
-    description: [
-      "車子出場時多了一道刮痕，要怎麼自動發現？直覺是收集大量刮痕照片來訓練，但損傷長得千奇百怪，永遠收不完。",
-      "這裡反過來做：用 PatchCore 替每一台車建立乾淨時的外觀記憶，之後拍到的畫面跟記憶比對，差太多的地方就標出來。不需要標註損傷，沒看過的損傷也有機會抓到。",
-    ],
-    tech: ["Python", "PyTorch", "PatchCore", "異常偵測"],
-    year: 2026,
-    note: "合作案，影像資料和驗證數據不公開，這裡只說明做法。",
-  },
-  {
-    slug: "people-finder",
-    kind: "research",
-    name: "多鏡頭人員搜尋",
-    summary: "拿一張照片，找出這個人在哪幾支攝影機出現過。",
-    description: [
-      "多支攝影機各拍各的，要找一個人得一支一支看。這個後端服務負責把鏡頭、人臉特徵和移動軌跡整理在一起，讓前端可以用照片查詢。",
-    ],
-    tech: ["Python", "FastAPI", "SQL"],
-    year: 2026,
-    note: "合作案，程式碼和資料都不公開，這裡只說明用途。",
-  },
-  {
-    slug: "action-detection",
-    kind: "research",
-    name: "偷竊動作偵測",
-    summary: "用人體姿態判斷手在警戒區裡停留太久。",
-    description: [
-      "先用 YOLO 的姿態模型追蹤每個人的手，再由使用者在畫面上框出警戒區，例如櫃檯。手在裡面停留超過設定的時間就發出警示。",
-    ],
-    tech: ["Python", "YOLO11 Pose", "OpenCV"],
-    year: 2026,
-  },
-  {
-    slug: "mixer-detection",
-    kind: "research",
-    name: "水泥攪拌車偵測",
-    summary: "用 YOLOv8 在監視畫面裡找出攪拌車的滾筒。",
-    description: [
-      "資料來自兩支攝影機，滾筒有正轉也有反轉。除了訓練偵測模型，也比較了分開訓練和合併訓練的差別。",
-    ],
-    tech: ["Python", "YOLOv8"],
-    year: 2026,
-    note: "影像資料不公開。",
-  },
-  {
-    slug: "super-lyricist",
-    kind: "research",
-    name: "超級詞匠",
-    summary: "給主題和情緒，寫出押韻的中文歌詞、歌名和封面。",
-    description: [
-      "生成式 AI 課的期末專題。歌詞、歌名和歌詞分析交給 LLaMA 3 70B，封面由 Stable Diffusion XL 生成，全部包在一個可以直接操作的介面裡。",
-    ],
-    tech: ["Python", "LLaMA 3", "Stable Diffusion XL"],
-    github: "https://github.com/Haooo517/Generation_AI",
-    year: 2025,
-  },
-  {
-    slug: "taiwan-health-map",
-    kind: "web",
-    name: "空污、吸菸與癌症地圖",
-    summary: "把三份台灣公開資料疊在同一張地圖上看。",
-    description: [
-      "資料視覺化課的期末專題，和同學兩個人一起做。左邊是台灣地圖，右邊可以切換空氣品質、吸菸率和癌症資料，看不同縣市隨時間的變化。",
-    ],
-    tech: ["D3.js", "Leaflet", "Python"],
-    github: "https://github.com/ryan-huang-1213/dataVisualization",
-    year: 2024,
-  },
-  {
-    slug: "eduai",
-    kind: "web",
-    name: "EduAi",
-    summary: "用語言模型幫老師看懂課堂討論的教學平台。",
-    description: [
-      "軟體工程課的大型團隊專題，後端接 Moodle。學生的討論會轉成文字，由語言模型整理成回饋，老師也能上傳教案取得建議。",
-      "我負責的是一小部分前端：選單元件和版面字級的調整。",
-    ],
-    tech: ["JavaScript", "Flask", "Moodle", "Docker"],
-    github: "https://github.com/NTNU-SoftwareEngineering/EduAi",
-    year: 2024,
-  },
-  {
-    slug: "bole-bilingual",
-    kind: "language",
-    name: "伯樂大學堂雙語組",
-    summary: "把整個新生營翻成英文：簡報、手冊、講稿、社群文案和影片字幕。",
-    description: [
-      "伯樂大學堂是臺師大的新生營，從輔導員手冊、講稿到社群文案都有英文版。我負責中翻英，並且盡量讓英文版的版面跟中文版一模一樣。",
-      "東西太多，所以順手做了工具：一個中英對照的稿件編輯器，左右兩邊同時改、自動存檔；還有一個離線的「雙語組長傳承」網站，把這一屆怎麼做事留給下一屆。",
-    ],
-    tech: ["中翻英", "Python", "HTML"],
-    year: 2026,
-  },
-  {
-    slug: "linkou",
-    kind: "language",
-    name: "林口笑倒",
-    summary: "介紹臺師大林口校區的搞笑雙語簡報。",
-    description: [
-      "校區介紹通常很無聊，這份從頭到尾都在開玩笑。中英文並排，字體和圖都是為了笑點挑的。",
-    ],
-    tech: ["簡報設計", "雙語"],
-    year: 2026,
-  },
-  {
-    slug: "teaching",
-    kind: "language",
-    name: "程式課老師",
-    summary: "在橘子蘋果教線上程式課，學生叫我訓豪老師。",
-    description: [
-      "每週固定的線上班，一個人帶好幾個進度不同的學生。備課、記錄每個人學到哪、想下一次怎麼教，做久了反而更清楚自己哪裡沒搞懂。",
-    ],
-    tech: ["教學"],
-    year: 2026,
+    note: "裡面的示範題目是另外寫的，試卷存在你自己的瀏覽器裡。",
   },
 ];

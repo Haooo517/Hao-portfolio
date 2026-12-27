@@ -1,13 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CheckInDemo } from "@/components/check-in-demo";
 import { ClockRing } from "@/components/clock-ring";
-import { PixelFace } from "@/components/pixel-face";
+import { SkinFigure } from "@/components/skin-figure";
 import { ThemePhones } from "@/components/theme-phones";
-import { kinds, projects } from "@/lib/projects";
+import { projects } from "@/lib/projects";
 
 const get = (slug: string) => projects.find((p) => p.slug === slug)!;
-const FEATURED = ["c-lock-in", "haomap", "allcu", "mc-server-tool", "check-in"];
+const MORE = ["gsat-paper", "graduation-card", "hao-portfolio"];
 const GAMES = ["one-night-werewolf", "snake-game-3d", "pong-game", "catan-online"];
 
 function Intro({ slug, children }: { slug: string; children?: React.ReactNode }) {
@@ -18,7 +17,7 @@ function Intro({ slug, children }: { slug: string; children?: React.ReactNode })
       <p>{p.summary}</p>
       <div className="links">
         {children}
-        <Link href={`/projects/${slug}`}>怎麼做的</Link>
+        {slug !== "check-in" && <Link href={`/projects/${slug}`}>怎麼做的</Link>}
       </div>
     </div>
   );
@@ -26,21 +25,20 @@ function Intro({ slug, children }: { slug: string; children?: React.ReactNode })
 
 export default function HomePage() {
   const maps = get("minecraft-maps").items ?? [];
-  const shown = new Set([...FEATURED, ...GAMES, "minecraft-maps"]);
   return (
     <>
       <section className="hero">
         <div className="hero-text">
           <h1>張訓豪</h1>
           <p>
-            我從 Minecraft 的指令方塊開始做東西給人玩，後來學會寫程式，就一直做到現在。這裡有遊戲、app、地圖、研究，還有一些說不上來是什麼的東西。
+            我從 Minecraft 的指令方塊開始做東西給人玩，後來學會寫程式，就一直做到現在。這裡有遊戲、app、地圖，還有一些說不上來是什麼的東西。
           </p>
           <div className="links">
             <Link href="/projects" className="solid">看全部 {projects.length} 件作品</Link>
             <Link href="/about">我是誰</Link>
           </div>
         </div>
-        <PixelFace />
+        <SkinFigure />
       </section>
 
       <section className="band band-clock">
@@ -69,8 +67,11 @@ export default function HomePage() {
       </section>
 
       <section className="band band-ci">
-        <Intro slug="check-in" />
-        <CheckInDemo />
+        <div className="ci-shots">
+          <Image src="/work/check-in-admin.webp" alt="簽到系統的後台，列出各學系的到場人數" width={1440} height={900} sizes="(min-width: 860px) 52vw, 90vw" />
+          <Image src="/work/check-in-front.webp" alt="新生用手機簽到的畫面" width={390} height={760} sizes="16vw" />
+        </div>
+        <Intro slug="check-in"><Link href="/projects/check-in" className="solid">自己簽到看看</Link></Intro>
       </section>
 
       <section className="games">
@@ -116,23 +117,21 @@ export default function HomePage() {
       </section>
 
       <section className="rest">
-        <h2>其他做過的東西</h2>
-        <div className="rest-cols">
-          {kinds.map((k) => {
-            const list = projects.filter((p) => p.kind === k.id && !shown.has(p.slug));
-            if (!list.length) return null;
-            return (
-              <div key={k.id}>
-                <h3>{k.label}</h3>
-                <ul>
-                  {list.map((p) => (
-                    <li key={p.slug}><Link href={`/projects/${p.slug}`}>{p.name}</Link><span>{p.summary}</span></li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
+        <h2>還有這些網頁</h2>
+        <ul>
+          {MORE.map(get).map((p) => (
+            <li key={p.slug}>
+              <Link href={`/projects/${p.slug}`}>
+                <Image src={(p.thumb ?? p.cover)!} alt="" width={640} height={400} />
+                <strong>{p.name}</strong>
+              </Link>
+              <p>{p.summary}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="rest-more">
+          研究、課堂專題、翻譯和教學沒有東西可以點，寫在<Link href="/about">經歷</Link>裡。
+        </p>
       </section>
     </>
   );

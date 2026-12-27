@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
-import "@fontsource/wdxl-lubrifont-tc/400.css";
+import "@fontsource-variable/chiron-goround-tc/index.css";
 import "@fontsource-variable/noto-sans-tc/index.css";
 import "./globals.css";
 import { Header } from "@/components/header";
