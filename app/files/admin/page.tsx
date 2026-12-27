@@ -59,27 +59,27 @@ export default function AdminPage() {
 
   if (!verified) {
     return (
-      <div className="mx-auto max-w-2xl px-6 py-24">
+      <div className="mx-auto max-w-3xl px-5 py-16">
         <Link
           href="/files"
-          className="inline-flex items-center gap-1.5 text-sm text-zinc-400 transition hover:text-orange-400 hover:-translate-x-0.5"
+          className="inline-flex items-center gap-1.5 text-sm text-soft transition hover:text-ink"
         >
-          <ArrowLeft className="h-4 w-4" /> 回到 Files
+          <ArrowLeft className="h-4 w-4" /> 回到檔案
         </Link>
 
-        <h1 className="mt-8 font-display text-4xl font-bold tracking-wider text-zinc-50">
-          <span className="text-orange-400">ADMIN</span>
+        <h1 className="mt-6">
+          檔案管理
         </h1>
-        <p className="mt-3 text-lg text-zinc-400">這頁只有我自己會用。</p>
+        <p className="mt-3 text-lg text-soft">這頁只有我自己會用。</p>
 
         <form
           onSubmit={(e) => {
             e.preventDefault();
             if (password.trim()) verify(password.trim());
           }}
-          className="mt-10 rounded-xl border border-zinc-800 bg-zinc-950/60 p-6 backdrop-blur-md"
+          className="mt-10 rounded-none border border-line bg-white p-6"
         >
-          <label className="flex items-center gap-2 text-sm font-medium text-orange-300">
+          <label className="flex items-center gap-2 text-sm font-medium text-ink">
             <KeyRound className="h-4 w-4" /> 管理員密碼
           </label>
           <input
@@ -87,13 +87,13 @@ export default function AdminPage() {
             autoFocus
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-2 w-full rounded-md border border-zinc-700 bg-black/40 px-3 py-2 text-zinc-100 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-500/20"
+            className="mt-2 w-full rounded-none border border-line bg-white px-3 py-2 text-ink outline-none transition focus:border-ink focus:ring-2 focus:ring-brand"
           />
-          {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
+          {error && <p className="mt-2 text-sm text-red-700">{error}</p>}
           <button
             type="submit"
             disabled={busy || !password.trim()}
-            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-orange-500 px-4 py-2 text-sm font-medium text-black transition hover:bg-orange-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-none bg-brand px-4 py-2 text-sm font-medium text-ink transition hover:bg-brand disabled:cursor-not-allowed disabled:opacity-50"
           >
             {busy ? (
               <>
@@ -111,31 +111,31 @@ export default function AdminPage() {
   const authHeaders = buildAuthHeaders({ adminPassword: password });
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-24">
+    <div className="mx-auto max-w-3xl px-5 py-16">
       <div className="flex items-center justify-between gap-3">
         <Link
           href="/files"
-          className="inline-flex items-center gap-1.5 text-sm text-zinc-400 transition hover:text-orange-400 hover:-translate-x-0.5"
+          className="inline-flex items-center gap-1.5 text-sm text-soft transition hover:text-ink"
         >
-          <ArrowLeft className="h-4 w-4" /> 回到 Files
+          <ArrowLeft className="h-4 w-4" /> 回到檔案
         </Link>
         <button
           type="button"
           onClick={logout}
-          className="inline-flex items-center gap-1.5 text-xs text-zinc-500 transition hover:text-orange-400"
+          className="inline-flex items-center gap-1.5 text-xs text-ink0 transition hover:text-ink"
         >
           <LogOut className="h-3.5 w-3.5" /> 登出
         </button>
       </div>
 
-      <h1 className="mt-8 font-display text-4xl font-bold tracking-wider text-zinc-50">
-        <span className="text-orange-400">ADMIN</span>
+      <h1 className="mt-6">
+        檔案管理
       </h1>
-      <p className="mt-3 text-zinc-400">
+      <p className="mt-3 text-soft">
         管理 Vercel Blob 上的檔案。Inbox 是朋友傳給你的，Public 是公開下載。
       </p>
 
-      <div className="mt-8 inline-flex gap-1 rounded-lg border border-zinc-800 bg-zinc-950/60 p-1 backdrop-blur-md">
+      <div className="mt-8 inline-flex gap-1 rounded-none border border-line bg-white p-1">
         {(["inbox", "public"] as const).map((t) => (
           <button
             key={t}
@@ -144,10 +144,10 @@ export default function AdminPage() {
               setTab(t);
               setPath("");
             }}
-            className={`rounded-md px-3 py-1.5 text-sm font-medium transition ${
+            className={`rounded-none px-3 py-1.5 text-sm font-medium transition ${
               tab === t
-                ? "bg-orange-500/20 text-orange-300"
-                : "text-zinc-400 hover:text-orange-300"
+                ? "bg-fog text-ink"
+                : "text-soft hover:text-ink"
             }`}
           >
             {t === "inbox" ? "INBOX · 收件夾" : "PUBLIC · 公開"}
@@ -168,10 +168,10 @@ export default function AdminPage() {
         />
       </div>
 
-      <h2 className="mt-12 font-display text-xl font-bold tracking-wider text-orange-400">
+      <h2 className="mt-12 font-display text-xl font-bold text-ink">
         UPLOAD · 上傳到 {tab === "public" ? "公開" : "收件夾"}
       </h2>
-      <p className="mt-2 text-sm text-zinc-500">
+      <p className="mt-2 text-sm text-ink0">
         {tab === "public"
           ? `會上傳到 public/${path ? path + "/" : ""}<檔名>。`
           : "會上傳到 inbox/<時間戳>__<檔名>。"}

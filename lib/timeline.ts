@@ -1,54 +1,30 @@
-export type TimelineEntry = {
-  period: string;
-  title: string;
-  org?: string;
-  description?: string;
-  type: "edu" | "work" | "project";
-};
+export type TimelineEntry = { period: string; title: string; description?: string };
 
-// 編輯這個陣列來增減時間軸條目，新的放在最前面（最上方）。
+// 新的放最上面。
 export const timeline: TimelineEntry[] = [
   {
-    period: "2026 –",
-    title: "個人作品集網站",
-    org: "side project",
-    description: "Next.js 16 + Tailwind v4，把作品和個人空間整理成一個地方。",
-    type: "project",
+    period: "2026 起",
+    title: "研究所，研究音訊語言模型",
+    description: "想知道模型回答音樂問題時，到底有沒有在聽。",
   },
   {
     period: "2026",
-    title: "一夜終極狼人 Online",
-    org: "side project",
-    description: "React + Firebase Firestore 的線上多人一夜狼人。",
-    type: "project",
+    title: "開始把點子做成 app",
+    description: "Allcu、好map、C-Lock In 都是這一年的東西。也在伯樂大學堂當雙語組，把整個新生營翻成英文。",
   },
   {
-    period: "2025",
-    title: "3D 貪食蛇",
-    org: "side project",
-    description: "用 WebGL 從零寫的 3D 貪食蛇，在瀏覽器裡直接玩。",
-    type: "project",
+    period: "2024 到 2025",
+    title: "課程專題",
+    description: "健康地圖、EduAi、超級詞匠。第一次跟一大群人共用一個 repo。",
   },
   {
-    period: "2023",
-    title: "Catan Terminal",
-    org: "side project",
-    description:
-      "用 C 寫的單機版卡坦島，後來再用 Emscripten 編譯成 WebAssembly + xterm.js 在瀏覽器裡可玩。",
-    type: "project",
+    period: "2022 到 2026",
+    title: "臺灣師範大學資訊工程學系",
+    description: "從 Pong 開始學寫網頁，用 C 做了卡坦島，最後用 WebGL 手刻一條 3D 的蛇。",
   },
   {
-    period: "2019 – 2022",
-    title: "Minecraft 地圖系列",
-    org: "巴哈姆特",
-    description: "陸續發表 9 張整人 / 解謎 / 跑酷 / 密室地圖。",
-    type: "project",
-  },
-  {
-    period: "[年份]",
-    title: "[填入學歷 / 工作 / 重要里程碑]",
-    org: "[學校 / 公司]",
-    description: "[一句話描述]",
-    type: "edu",
+    period: "2019 到 2022",
+    title: "在巴哈姆特發表 Minecraft 地圖",
+    description: "還不會寫程式，用指令方塊做了 8 張整人、解謎和密室地圖，有不少實況主玩過。",
   },
 ];

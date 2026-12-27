@@ -54,18 +54,18 @@ export default function SendPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-24">
+    <div className="mx-auto max-w-3xl px-5 py-16">
       <Link
         href="/files"
-        className="inline-flex items-center gap-1.5 text-sm text-zinc-400 transition hover:text-orange-400 hover:-translate-x-0.5"
+        className="inline-flex items-center gap-1.5 text-sm text-soft transition hover:text-ink"
       >
-        <ArrowLeft className="h-4 w-4" /> 回到 Files
+        <ArrowLeft className="h-4 w-4" /> 回到檔案
       </Link>
 
-      <h1 className="mt-8 font-display text-4xl font-bold tracking-wider text-zinc-50">
-        <span className="text-orange-400">SEND</span>
+      <h1 className="mt-6">
+        傳檔案給我
       </h1>
-      <p className="mt-3 text-lg text-zinc-400">
+      <p className="mt-3 text-lg text-soft">
         傳檔案給我。檔案會直接進我的私密收件夾，只有我看得到。
       </p>
 
@@ -75,9 +75,9 @@ export default function SendPage() {
             e.preventDefault();
             if (code.trim()) verify(code.trim());
           }}
-          className="mt-10 rounded-xl border border-zinc-800 bg-zinc-950/60 p-6 backdrop-blur-md"
+          className="mt-10 rounded-none border border-line bg-white p-6"
         >
-          <label className="flex items-center gap-2 text-sm font-medium text-orange-300">
+          <label className="flex items-center gap-2 text-sm font-medium text-ink">
             <KeyRound className="h-4 w-4" /> 暗號
           </label>
           <input
@@ -86,15 +86,15 @@ export default function SendPage() {
             value={code}
             onChange={(e) => setCode(e.target.value)}
             placeholder="跟 Hao 拿到的那串字"
-            className="mt-2 w-full rounded-md border border-zinc-700 bg-black/40 px-3 py-2 text-zinc-100 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-500/20"
+            className="mt-2 w-full rounded-none border border-line bg-white px-3 py-2 text-ink outline-none transition focus:border-ink focus:ring-2 focus:ring-brand"
           />
           {error && (
-            <p className="mt-2 text-sm text-red-400">{error}</p>
+            <p className="mt-2 text-sm text-red-700">{error}</p>
           )}
           <button
             type="submit"
             disabled={busy || !code.trim()}
-            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-orange-500 px-4 py-2 text-sm font-medium text-black transition hover:bg-orange-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-none bg-brand px-4 py-2 text-sm font-medium text-ink transition hover:bg-brand disabled:cursor-not-allowed disabled:opacity-50"
           >
             {busy ? (
               <>
@@ -104,11 +104,11 @@ export default function SendPage() {
               "進入上傳"
             )}
           </button>
-          <p className="mt-3 text-xs text-zinc-500">
+          <p className="mt-3 text-xs text-ink0">
             沒有暗號？私訊我或寄信到{" "}
             <a
               href="mailto:howard940517@gmail.com"
-              className="text-orange-300 underline-offset-4 hover:underline"
+              className="text-ink underline-offset-4 hover:underline"
             >
               howard940517@gmail.com
             </a>
@@ -125,7 +125,7 @@ export default function SendPage() {
           <button
             type="button"
             onClick={reset}
-            className="text-xs text-zinc-500 underline-offset-4 hover:text-orange-400 hover:underline"
+            className="text-xs text-ink0 underline-offset-4 hover:text-ink hover:underline"
           >
             登出 / 換暗號
           </button>

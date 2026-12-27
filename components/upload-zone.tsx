@@ -91,24 +91,24 @@ export function UploadZone({ target, publicFolder = "", credentials, onUploaded 
             handleFiles(e.dataTransfer.files);
           }
         }}
-        className={`flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-12 text-center transition ${
+        className={`flex flex-col items-center justify-center gap-3 rounded-none border-2 border-dashed px-6 py-12 text-center transition ${
           dragOver
-            ? "border-orange-400 bg-orange-500/10"
-            : "border-orange-500/30 bg-zinc-950/40 hover:border-orange-400/60 hover:bg-orange-500/5"
+            ? "border-ink bg-fog"
+            : "border-line bg-white hover:border-ink hover:bg-fog"
         }`}
       >
-        <Upload className="h-7 w-7 text-orange-400/80" />
-        <p className="text-sm text-zinc-300">
+        <Upload className="h-7 w-7 text-ink" />
+        <p className="text-sm text-ink">
           把檔案拖進這個框，或
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="ml-1.5 text-orange-300 underline-offset-4 hover:underline"
+            className="ml-1.5 text-ink underline-offset-4 hover:underline"
           >
             點此選檔
           </button>
         </p>
-        <p className="text-xs text-zinc-500">單檔上限 50MB</p>
+        <p className="text-xs text-ink0">單檔上限 50MB</p>
         <input
           ref={inputRef}
           type="file"
@@ -122,32 +122,32 @@ export function UploadZone({ target, publicFolder = "", credentials, onUploaded 
       </div>
 
       {status.kind === "uploading" && (
-        <div className="flex items-center gap-3 rounded-lg border border-orange-500/30 bg-orange-500/5 px-4 py-3 text-sm">
-          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-orange-400" />
+        <div className="flex items-center gap-3 rounded-none border border-line bg-fog px-4 py-3 text-sm">
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-ink" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-zinc-200">{status.filename}</p>
-            <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-zinc-800">
+            <p className="truncate text-ink">{status.filename}</p>
+            <div className="mt-1.5 h-1 w-full overflow-hidden rounded-none bg-fog">
               <div
-                className="h-full bg-orange-400 transition-all"
+                className="h-full bg-brand transition-all"
                 style={{ width: `${status.progress}%` }}
               />
             </div>
           </div>
-          <span className="shrink-0 font-mono text-xs text-orange-300">
+          <span className="shrink-0 font-mono text-xs text-ink">
             {status.progress.toFixed(0)}%
           </span>
         </div>
       )}
 
       {status.kind === "success" && (
-        <div className="flex items-center gap-2 rounded-lg border border-orange-500/30 bg-orange-500/10 px-4 py-3 text-sm text-orange-200">
+        <div className="flex items-center gap-2 rounded-none border border-line bg-fog px-4 py-3 text-sm text-ink">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>「{status.filename}」上傳完成。</span>
         </div>
       )}
 
       {status.kind === "error" && (
-        <div className="flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <div className="flex items-center gap-2 rounded-none border border-red-700 bg-red-500/10 px-4 py-3 text-sm text-red-700">
           <XCircle className="h-4 w-4 shrink-0" />
           <span>{status.message}</span>
         </div>

@@ -19,12 +19,13 @@ export const site = {
 
 ## 2. 作品集
 
-[lib/projects.ts](lib/projects.ts) — 在陣列裡新增 / 刪除專案。最上面的 3 個會自動出現在首頁的 Featured Projects。
+[lib/projects.ts](lib/projects.ts) — 在陣列裡新增 / 刪除專案。首頁主打的順序在 `app/page.tsx` 的 `FEATURED`；每筆都要填 `kind`，作品頁靠它分類。
 
 ```ts
 {
   slug: "my-cool-app",
   name: "My Cool App",
+  kind: "app",   // app / game / web / research / language
   summary: "一句話說明這個專案。",
   tech: ["TypeScript", "Next.js"],
   github: "https://github.com/.../...",

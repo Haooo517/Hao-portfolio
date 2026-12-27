@@ -192,18 +192,18 @@ export function CatanTerminal() {
   }, []);
 
   return (
-    <div className="rounded-2xl border border-zinc-800/80 bg-zinc-950 p-4 shadow-2xl">
+    <div className="rounded-none bg-[#0a0a0a] p-4 text-white">
       {status === "loading" && (
-        <div className="pb-3 text-sm text-zinc-400">載入 WebAssembly 中…</div>
+        <div className="pb-3 text-sm">載入 WebAssembly 中…</div>
       )}
       {status === "error" && (
-        <div className="pb-3 text-sm text-red-400">
+        <div className="pb-3 text-sm text-red-700">
           載入失敗，請重新整理頁面再試一次。
         </div>
       )}
       <div
         ref={containerRef}
-        className="h-[820px] w-full overflow-hidden rounded-lg"
+        className="h-[820px] w-full overflow-hidden rounded-none"
       />
     </div>
   );

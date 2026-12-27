@@ -1,31 +1,19 @@
-import { projects } from "@/lib/projects";
-import { ProjectCard } from "@/components/project-card";
-import { Tilt } from "@/components/tilt-card";
-import { Reveal } from "@/components/reveal";
+import { ProjectIndex } from "@/components/project-index";
+import { kinds, projects } from "@/lib/projects";
 
-export const metadata = { title: "Projects" };
+export const metadata = { title: "作品" };
 
 export default function ProjectsPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-24">
-      <h1 className="anim-fade-up font-display text-4xl font-bold tracking-wider text-zinc-50">
-        <span className="text-orange-400">PROJECTS</span>
-      </h1>
-      <p
-        className="anim-fade-up mt-3 text-lg text-zinc-400"
-        style={{ animationDelay: "120ms" }}
-      >
-        一些我做過 / 正在做的東西。
-      </p>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p, idx) => (
-          <Reveal key={p.slug} delay={idx * 90} className="h-full">
-            <Tilt className="h-full">
-              <ProjectCard project={p} />
-            </Tilt>
-          </Reveal>
-        ))}
-      </div>
+    <div className="page">
+      <h1>作品</h1>
+      <p className="lead">做過的、還在做的，都在這裡。能玩的可以直接玩，不能公開的會寫清楚在做什麼。</p>
+      <ProjectIndex
+        kinds={kinds}
+        rows={projects.map(({ slug, name, summary, year, kind, cover, thumb, gallery }) => ({
+          slug, name, summary, year, kind, cover: thumb ?? cover ?? gallery?.[0]?.src,
+        }))}
+      />
     </div>
   );
 }

@@ -1,104 +1,139 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { site } from "@/lib/site";
-import { projects } from "@/lib/projects";
-import { ProjectCard } from "@/components/project-card";
-import { Avatar } from "@/components/avatar";
-import { Spotlight } from "@/components/spotlight";
-import { Tilt } from "@/components/tilt-card";
-import { Reveal } from "@/components/reveal";
+import { CheckInDemo } from "@/components/check-in-demo";
+import { ClockRing } from "@/components/clock-ring";
+import { PixelFace } from "@/components/pixel-face";
+import { ThemePhones } from "@/components/theme-phones";
+import { kinds, projects } from "@/lib/projects";
+
+const get = (slug: string) => projects.find((p) => p.slug === slug)!;
+const FEATURED = ["c-lock-in", "haomap", "allcu", "mc-server-tool", "check-in"];
+const GAMES = ["one-night-werewolf", "snake-game-3d", "pong-game", "catan-online"];
+
+function Intro({ slug, children }: { slug: string; children?: React.ReactNode }) {
+  const p = get(slug);
+  return (
+    <div className="band-text">
+      <h2>{p.name}</h2>
+      <p>{p.summary}</p>
+      <div className="links">
+        {children}
+        <Link href={`/projects/${slug}`}>怎麼做的</Link>
+      </div>
+    </div>
+  );
+}
 
 export default function HomePage() {
-  const featured = projects.slice(0, 3);
-
+  const maps = get("minecraft-maps").items ?? [];
+  const shown = new Set([...FEATURED, ...GAMES, "minecraft-maps"]);
   return (
-    <div className="mx-auto max-w-5xl px-6 py-24">
-      <Spotlight size={520} intensity={0.16} className="rounded-3xl">
-        <section className="flex flex-col items-center gap-10 px-6 py-8 text-center sm:flex-row sm:items-center sm:gap-14 sm:px-10 sm:text-left">
-          <div className="anim-fade-zoom shrink-0">
-            <div className="anim-float rounded-full">
-              <Avatar name={site.author.name} size={176} glow />
-            </div>
+    <>
+      <section className="hero">
+        <div className="hero-text">
+          <h1>張訓豪</h1>
+          <p>
+            我從 Minecraft 的指令方塊開始做東西給人玩，後來學會寫程式，就一直做到現在。這裡有遊戲、app、地圖、研究，還有一些說不上來是什麼的東西。
+          </p>
+          <div className="links">
+            <Link href="/projects" className="solid">看全部 {projects.length} 件作品</Link>
+            <Link href="/about">我是誰</Link>
           </div>
+        </div>
+        <PixelFace />
+      </section>
 
-          <div className="flex flex-col items-center sm:items-start">
-            <p
-              className="anim-fade-up font-display text-xs font-medium uppercase tracking-[0.4em] text-orange-500"
-              style={{ animationDelay: "150ms" }}
-            >
-              Portfolio · 2026
-            </p>
+      <section className="band band-clock">
+        <ClockRing />
+        <Intro slug="c-lock-in" />
+      </section>
 
-            <h1
-              className="anim-fade-up mt-4 text-6xl font-black tracking-[0.25em] text-zinc-50 sm:text-7xl"
-              style={{ animationDelay: "300ms" }}
-            >
-              <span className="bg-gradient-to-br from-orange-300 via-orange-400 to-orange-600 bg-clip-text text-transparent">
-                {site.author.name}
-              </span>
-            </h1>
+      <section className="band band-map">
+        <Image src="/work/haomap.webp" alt="好map 的畫面：大安森林公園一帶的地圖" fill sizes="100vw" />
+        <Intro slug="haomap">
+          <a href={get("haomap").demo} target="_blank" rel="noopener noreferrer" className="solid">打開地圖</a>
+        </Intro>
+      </section>
 
-            <p
-              className="anim-fade-up mt-4 font-display text-sm uppercase tracking-[0.4em] text-orange-400/80"
-              style={{ animationDelay: "450ms" }}
-            >
-              {site.author.nickname} · Software Engineer
-            </p>
+      <section className="band band-allcu">
+        <Intro slug="allcu" />
+        <ThemePhones />
+      </section>
 
-            <p
-              className="anim-fade-up mt-6 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8"
-              style={{ animationDelay: "600ms" }}
-            >
-              {site.description}。這裡放我做過的東西、寫過的字，還有可以下載的檔案。
-            </p>
+      <section className="band band-mc">
+        <Intro slug="mc-server-tool" />
+        <Image
+          src="/work/mc-server-tool.webp" alt="MC 開服工具的主控台畫面，左邊是伺服器清單，右邊是執行中的紀錄"
+          width={1800} height={1140} sizes="(min-width: 900px) 68vw, 100vw"
+        />
+      </section>
 
-            <div
-              className="anim-fade-up mt-8 flex items-center gap-3"
-              style={{ animationDelay: "750ms" }}
-            >
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-1.5 rounded-md bg-orange-500 px-4 py-2 text-sm font-medium text-black transition hover:scale-[1.03] hover:bg-orange-400 hover:shadow-[0_0_25px_-5px_rgba(249,115,22,0.7)]"
-              >
-                看作品 <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center rounded-md border border-orange-500/40 px-4 py-2 text-sm font-medium text-orange-300 transition hover:scale-[1.03] hover:border-orange-400 hover:text-orange-200"
-              >
-                關於我
-              </Link>
-            </div>
-          </div>
-        </section>
-      </Spotlight>
+      <section className="band band-ci">
+        <Intro slug="check-in" />
+        <CheckInDemo />
+      </section>
 
-      {featured.length > 0 && (
-        <section className="mt-24">
-          <Reveal>
-            <div className="flex items-baseline justify-between">
-              <h2 className="font-display text-2xl font-bold tracking-wider text-zinc-50">
-                <span className="text-orange-400">FEATURED</span> PROJECTS
-              </h2>
-              <Link
-                href="/projects"
-                className="text-sm text-zinc-400 transition hover:text-orange-400"
-              >
-                所有作品 →
-              </Link>
-            </div>
-          </Reveal>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((p, idx) => (
-              <Reveal key={p.slug} delay={idx * 100} className="h-full">
-                <Tilt className="h-full">
-                  <ProjectCard project={p} />
-                </Tilt>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
-    </div>
+      <section className="games">
+        <h2>這些現在就能玩</h2>
+        <div className="games-grid">
+          {GAMES.map((slug) => {
+            const p = get(slug);
+            const inside = p.demo?.startsWith("/");
+            return (
+              <article key={slug}>
+                <a href={p.demo} {...(inside ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
+                  <span className="shot">
+                    <Image src={p.cover!} alt="" fill sizes="(min-width: 900px) 50vw, 100vw" />
+                  </span>
+                  <h3>{p.name}</h3>
+                </a>
+                <p>{p.summary}</p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="maps">
+        <div className="maps-text">
+          <h2>還不會寫程式的時候</h2>
+          <p>
+            2019 到 2022 年，我用指令方塊做了 {maps.length} 張整人、解謎和密室地圖。《整人手法記事簿》後來被收錄進阿神的書裡。
+          </p>
+          <div className="links"><Link href="/projects/minecraft-maps">看實況主受苦</Link></div>
+        </div>
+        <ul>
+          {maps.map((m) => (
+            <li key={m.url}>
+              <a href={m.url} target="_blank" rel="noopener noreferrer">
+                <Image src={m.cover!} alt="" width={480} height={270} />
+                <span>{m.title.replace(/[【】]/g, "")}</span>
+                <span>{m.year}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="rest">
+        <h2>其他做過的東西</h2>
+        <div className="rest-cols">
+          {kinds.map((k) => {
+            const list = projects.filter((p) => p.kind === k.id && !shown.has(p.slug));
+            if (!list.length) return null;
+            return (
+              <div key={k.id}>
+                <h3>{k.label}</h3>
+                <ul>
+                  {list.map((p) => (
+                    <li key={p.slug}><Link href={`/projects/${p.slug}`}>{p.name}</Link><span>{p.summary}</span></li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    </>
   );
 }

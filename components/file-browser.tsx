@@ -139,59 +139,59 @@ export function FileBrowser({
   }
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 backdrop-blur-md">
+    <div className="rounded-none border border-line bg-white">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 border-b border-orange-500/15 px-4 py-3 text-sm">
+      <div className="flex items-center gap-2 border-b border-line px-4 py-3 text-sm">
         {segments.length > 0 ? (
           <button
             type="button"
             onClick={() =>
               onNavigate(segments.slice(0, -1).join("/"))
             }
-            className="inline-flex items-center gap-1 text-zinc-400 transition hover:text-orange-400"
+            className="inline-flex items-center gap-1 text-soft transition hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" /> 上一層
           </button>
         ) : (
-          <span className="text-zinc-500">/</span>
+          <span className="text-ink0">/</span>
         )}
-        <span className="text-zinc-600">·</span>
-        <code className="font-mono text-xs text-orange-300/80">
+        <span className="text-soft">·</span>
+        <code className="font-mono text-xs text-ink">
           {area}/{segments.join("/") || ""}
         </code>
       </div>
 
       {loading && (
-        <div className="flex items-center justify-center gap-2 px-4 py-12 text-sm text-zinc-500">
+        <div className="flex items-center justify-center gap-2 px-4 py-12 text-sm text-ink0">
           <Loader2 className="h-4 w-4 animate-spin" /> 載入中…
         </div>
       )}
 
       {error && !loading && (
-        <div className="px-4 py-12 text-center text-sm text-red-400">
+        <div className="px-4 py-12 text-center text-sm text-red-700">
           {error}
         </div>
       )}
 
       {!loading && !error && empty && (
-        <div className="px-4 py-12 text-center text-sm text-zinc-500">
+        <div className="px-4 py-12 text-center text-sm text-ink0">
           這個資料夾是空的。
         </div>
       )}
 
-      <ul className="divide-y divide-zinc-800/60">
+      <ul className="divide-y divide-line">
         {folders.map((f) => (
           <li key={f.path}>
             <button
               type="button"
               onClick={() => onNavigate(f.path)}
-              className="group flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-orange-500/5"
+              className="group flex w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-fog"
             >
-              <Folder className="h-5 w-5 shrink-0 text-orange-400/80" />
-              <span className="flex-1 truncate font-medium text-zinc-200 transition group-hover:text-orange-300">
+              <Folder className="h-5 w-5 shrink-0 text-ink" />
+              <span className="flex-1 truncate font-medium text-ink transition group-hover:text-ink">
                 {f.name}
               </span>
-              <span className="text-xs text-zinc-600">資料夾</span>
+              <span className="text-xs text-soft">資料夾</span>
             </button>
           </li>
         ))}
@@ -201,14 +201,14 @@ export function FileBrowser({
           return (
             <li
               key={file.url}
-              className="flex items-center gap-3 px-4 py-3 transition hover:bg-orange-500/5"
+              className="flex items-center gap-3 px-4 py-3 transition hover:bg-fog"
             >
-              <FileText className="h-5 w-5 shrink-0 text-zinc-500" />
+              <FileText className="h-5 w-5 shrink-0 text-ink0" />
               <div className="min-w-0 flex-1">
-                <p className="truncate font-medium text-zinc-100">
+                <p className="truncate font-medium text-ink">
                   {file.name}
                 </p>
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-ink0">
                   {humanSize(file.size)} ·{" "}
                   {new Date(file.uploadedAt).toLocaleString("zh-TW", {
                     dateStyle: "short",
@@ -222,7 +222,7 @@ export function FileBrowser({
                   download={file.name}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-orange-500/25 text-orange-400/80 transition hover:border-orange-400 hover:bg-orange-500/10 hover:text-orange-300"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-line text-ink transition hover:border-ink hover:bg-fog hover:text-ink"
                   aria-label="下載"
                   title="下載"
                 >
@@ -233,7 +233,7 @@ export function FileBrowser({
                     type="button"
                     onClick={() => handlePromote(file)}
                     disabled={isActing}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-orange-500/25 text-orange-400/80 transition hover:border-orange-400 hover:bg-orange-500/10 hover:text-orange-300 disabled:opacity-50"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-line text-ink transition hover:border-ink hover:bg-fog hover:text-ink disabled:opacity-50"
                     aria-label="搬到 public"
                     title="搬到 public/"
                   >
@@ -245,7 +245,7 @@ export function FileBrowser({
                     type="button"
                     onClick={() => handleDelete(file)}
                     disabled={isActing}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-red-500/25 text-red-400/80 transition hover:border-red-400 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-50"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-red-700 text-red-700 transition hover:border-red-700 hover:bg-red-500/10 hover:text-red-700 disabled:opacity-50"
                     aria-label="刪除"
                     title="刪除"
                   >

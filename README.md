@@ -1,8 +1,8 @@
 # 張訓豪 — 個人作品集
 
-橘黑配色的個人網站，用 Next.js 16 + Tailwind v4 寫的。
+張訓豪的個人網站，用 Next.js 16 + Tailwind v4 寫的。
 
-> 線上版：<https://hao-portfolio.vercel.app>（部署完再更新成你自己的網址）
+> 線上版：<https://hao-portfolio-xi.vercel.app>
 
 ## 本機開發
 
@@ -23,8 +23,8 @@ npm run dev
 | 首頁文案      | `app/page.tsx`                 |
 | 自我介紹      | `app/about/page.tsx`           |
 | 履歷 PDF      | 把檔案放到 `public/resume.pdf` |
-| 頭像照片      | 把檔案放到 `public/avatar.jpg` |
-| OG 分享圖     | `app/opengraph-image.tsx`      |
+| 像素頭像      | `lib/pixel-face.ts`（小圖示 `app/icon.svg`、關於頁 `public/avatar.svg`） |
+| OG 分享圖     | `app/opengraph-image.png`      |
 
 ## /files 雲端硬碟（Vercel Blob）
 
