@@ -208,6 +208,51 @@
 
   .about-top { display: flex; gap: clamp(20px, 4vw, 48px); align-items: flex-end; margin-bottom: 44px; }
   .about-top img { width: clamp(110px, 20vw, 240px); height: auto; }
+  .about-intro { margin-bottom: clamp(48px, 6vw, 80px); }
+  .about-band { padding: clamp(48px, 6vw, 88px) max(var(--pad), (100% - 1240px) / 2); }
+
+  .abilities { background: var(--fog); }
+  .abilities > p { margin-top: 14px; }
+  .abilities > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(16px, 3vw, 48px); margin-top: 36px; }
+  .radar h3 { font-family: var(--display); font-weight: 900; font-size: 1.6rem; }
+  .radar-plot { position: relative; aspect-ratio: 1; max-width: 420px; margin-inline: auto; }
+  .radar-plot svg { width: 100%; height: 100%; display: block; }
+  .radar-plot polygon:nth-last-of-type(1) { fill-opacity: 0.9; }
+  .radar-plot button { position: absolute; translate: -50% -50%; font-size: 15px; line-height: 1.2; font-weight: 700; white-space: nowrap; padding: 8px 6px; display: grid; justify-items: center; }
+  .radar-plot b { font-family: var(--display); font-weight: 900; font-size: 1.25rem; }
+  .radar-plot [aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .radar > p { min-height: 3.6em; max-width: 24em; margin: 12px auto 0; }
+  .radar > p strong { display: block; }
+
+  /* 樂高磚：上面兩排凸點，下緣一條陰影 */
+  .likes { background: #a9dcf2; }
+  .likes dl { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(24px, 4vw, 64px); }
+  .likes dt { font-weight: 800; font-size: 1.15rem; margin-bottom: 18px; }
+  .likes dd { display: flex; flex-wrap: wrap; gap: 20px 4px; }
+  .brick { position: relative; min-height: 72px; padding: 10px 20px 16px; display: grid; align-content: center; line-height: 1.3; border-radius: 3px; box-shadow: inset 0 -7px 0 rgb(0 0 0 / 0.16), inset -4px 0 0 rgb(0 0 0 / 0.08); }
+  .brick::before { content: ""; position: absolute; left: 8px; right: 8px; top: -9px; height: 9px; background: linear-gradient(rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.25)), inherit; background-color: inherit; -webkit-mask: linear-gradient(90deg, transparent 5px, #000 5px 23px, transparent 23px) 0 0 / 28px 100% round; mask: linear-gradient(90deg, transparent 5px, #000 5px 23px, transparent 23px) 0 0 / 28px 100% round; }
+  .brick b { font-weight: 800; font-size: 1.15rem; }
+  .brick small { font-size: 14px; }
+
+  .keys { background: var(--ink); color: #fff; }
+  .kb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+  .kb-pick { display: flex; gap: 8px; margin: 24px 0 18px; }
+  .kb-pick button { background: rgb(255 255 255 / 0.14); padding: 9px 18px 11px; font-weight: 700; }
+  .kb-pick [aria-pressed="true"] { background: var(--brand); color: var(--ink); }
+  .kb-hint { margin-top: 18px; color: #b9b8c9; font-size: 15px; }
+  .kb-board { padding: 1.8%; border-radius: 12px; display: grid; gap: clamp(2px, 0.4vw, 5px); box-shadow: inset 0 -8px 0 rgb(0 0 0 / 0.25); user-select: none; touch-action: manipulation; }
+  .kb-board > div { display: flex; gap: clamp(2px, 0.4vw, 5px); }
+  .kb-board > div:first-child { margin-bottom: 1%; }
+  .kb-board button { min-width: 0; height: clamp(22px, 4.1vw, 50px); overflow: hidden; border-radius: 4px; background: #f4f3ee; color: var(--ink); font-size: clamp(8px, 1vw, 13px); font-weight: 700; line-height: 1; box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.2); transition: translate 60ms; }
+  .kb-board .mod { background: #c9ccd8; }
+  .kb-board .accent { background: var(--brand); }
+  .kb-board .knob { border-radius: 50%; }
+  .kb-board .down { translate: 0 3px; box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.2); background: #ffd02e; }
+
+  .food { background: #ffd02e; }
+  .food p { font-size: clamp(1.2rem, 2.2vw, 1.7rem); font-weight: 700; }
+  .food h2 { font-size: clamp(2.9rem, 10.5vw, 9rem); margin-top: 12px; }
+
   .time { margin-top: 28px; }
   .time > li { display: grid; grid-template-columns: 11em 1fr; gap: 4px 24px; padding: 18px 0; border-top: 3px solid var(--ink); }
   .time > li > span { font-family: var(--display); font-weight: 900; font-size: 1.4rem; line-height: 1.3; }
@@ -245,6 +290,7 @@
     .band-mc > img { width: 170%; max-width: none; }
     .band-mc .band-text { padding-right: var(--pad); }
     .ci-shots { margin-bottom: 28px; }
+    .abilities > div, .likes dl, .kb { grid-template-columns: minmax(0, 1fr); }
     .band-map { min-height: 0; flex-direction: column; align-items: stretch; }
     .band-map > img { position: relative !important; height: 62vw !important; }
     .band-map .band-text { max-width: none; }

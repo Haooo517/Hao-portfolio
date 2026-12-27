@@ -18,9 +18,8 @@ export const site = {
     { href: "/contact", label: "聯絡" },
   ],
   skills: [
-    { group: "語言", items: ["Python", "TypeScript", "JavaScript", "Swift", "C", "SQL"] },
     { group: "做介面", items: ["React", "Next.js", "React Native", "SwiftUI", "Vue", "Tailwind CSS"] },
     { group: "做研究", items: ["PyTorch", "LoRA 微調", "YOLO", "D3.js"] },
-    { group: "其他", items: ["Supabase", "Firebase", "WebGL", "WebAssembly", "Git", "中英翻譯"] },
+    { group: "其他", items: ["Supabase", "Firebase", "WebGL", "WebAssembly", "Git"] },
   ],
 } as const;

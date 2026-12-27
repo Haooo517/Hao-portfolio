@@ -49,6 +49,11 @@ export const timeline: TimelineEntry[] = [
     description: "從 Pong 開始學寫網頁，用 C 做了卡坦島，最後用 WebGL 手刻一條 3D 的蛇。",
   },
   {
+    period: "高中",
+    title: "桌遊社",
+    description: "待了整整三年。",
+  },
+  {
     period: "2019 到 2022",
     title: "在巴哈姆特發表 Minecraft 地圖",
     description: "還不會寫程式，用指令方塊做了 8 張整人、解謎和密室地圖，有不少實況主玩過。",

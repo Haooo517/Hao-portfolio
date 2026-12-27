@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { Keyboard } from "@/components/keyboard";
+import { Radar } from "@/components/radar";
+import { abilities, certificates, likes } from "@/lib/about";
 import { site } from "@/lib/site";
 import { timeline } from "@/lib/timeline";
 
@@ -10,7 +13,8 @@ export default function AboutPage() {
   // 把履歷放到 public/resume.pdf，下載連結就會自己出現
   const hasResume = existsSync(join(process.cwd(), "public", "resume.pdf"));
   return (
-    <div className="page">
+    <>
+    <div className="page about-intro">
       <div className="about-top">
         <Image src="/avatar.webp" alt="張訓豪的 Minecraft 角色" width={600} height={600} priority sizes="240px" />
         <div>
@@ -26,6 +30,40 @@ export default function AboutPage() {
           現在我一邊念研究所，一邊寫 app、帶程式課，也幫學校的新生營翻譯。做的事很雜，不過大多都是想到一個東西，就把它做出來給別人用用看。
         </p>
       </div>
+    </div>
+
+    <section className="about-band abilities">
+      <h2>能力圖</h2>
+      <p>滿分 10 分。點一下名稱，看我做過什麼。</p>
+      <div>{abilities.map((a) => <Radar key={a.title} {...a} />)}</div>
+    </section>
+
+    <section className="about-band likes">
+      <h2>喜歡的東西</h2>
+      <dl>
+        {likes.map((g) => (
+          <div key={g.title}>
+            <dt>{g.title}</dt>
+            <dd>
+              {g.items.map((i) => (
+                <span key={i.name} className="brick" style={{ background: g.color, color: g.light ? "var(--ink)" : "#fff" }}>
+                  <b>{i.name}</b>{i.note && <small>{i.note}</small>}
+                </span>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section className="about-band keys"><Keyboard /></section>
+
+    <section className="about-band food">
+      <p>什麼蛋料理都吃，什麼海鮮都吃。</p>
+      <h2>此生最恨鳳梨。</h2>
+    </section>
+
+    <div className="page">
       <h2>經歷</h2>
       <ol className="time">
         {timeline.map((t) => (
@@ -48,7 +86,11 @@ export default function AboutPage() {
           </li>
         ))}
       </ol>
-      <h2>會用的東西</h2>
+      <h2>檢定與證照</h2>
+      <dl className="skills">
+        {certificates.map((c) => <div key={c.name}><dt>{c.name}</dt><dd>{c.result}</dd></div>)}
+      </dl>
+      <h2>常用的工具</h2>
       <dl className="skills">
         {site.skills.map((s) => (
           <div key={s.group}><dt>{s.group}</dt><dd>{s.items.join("、")}</dd></div>
@@ -56,5 +98,6 @@ export default function AboutPage() {
       </dl>
       {hasResume && <div className="links"><a href="/resume.pdf" download className="solid">下載履歷 PDF</a></div>}
     </div>
+    </>
   );
 }
