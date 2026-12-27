@@ -52,6 +52,15 @@ export default async function ProjectPage({ params }: { params: Params }) {
         />
       )}
 
+      {project.film && (
+        <video
+          className="cover" controls playsInline preload="none" width={1920} height={1080}
+          poster={project.film.replace(".mp4", ".jpg")} aria-label={`${project.name}的介紹影片，20 秒`}
+        >
+          <source src={project.film} type="video/mp4" />
+        </video>
+      )}
+
       {project.gallery && (
         <div className="gallery">
           {project.gallery.map((g) => (

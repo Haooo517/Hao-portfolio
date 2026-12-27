@@ -15,6 +15,7 @@ export const site = {
     { href: "/about", label: "關於我" },
     { href: "/now", label: "近況" },
     { href: "/files", label: "檔案" },
+    { href: "/wall", label: "留言" },
     { href: "/contact", label: "聯絡" },
   ],
   skills: [

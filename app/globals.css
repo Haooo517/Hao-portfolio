@@ -276,6 +276,40 @@
   .socials a { text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 3px; text-underline-offset: 6px; overflow-wrap: anywhere; }
   .socials button { margin-left: 12px; padding: 2px 12px 4px; background: var(--brand); color: var(--ink); font-size: 15px; }
 
+  /* ── 留言牆：一塊一塊往上疊，新的在最上面 ── */
+  .wall-page { background: #a9dcf2; margin-bottom: 0; }
+  .wall-top { width: min(1040px, 100% - 2 * var(--pad)); margin-inline: auto; padding: clamp(32px, 5vw, 64px) 0 clamp(48px, 7vw, 96px); }
+  .wall-brick { display: grid; align-content: space-between; gap: 6px; min-height: 128px; padding: 18px 20px 14px; background-size: 128px 128px; image-rendering: pixelated; box-shadow: inset 0 -8px 0 rgb(0 0 0 / 0.16); }
+  .wall-brick p, .wall-brick textarea { font-size: 1.25rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+  .wall-brick span { font-size: 15px; font-weight: 500; justify-self: end; }
+  .wall-form { margin-top: 32px; max-width: 560px; display: grid; gap: 14px; }
+  .wall-form textarea { width: 100%; background: none; border: 0; outline: 0; resize: none; color: inherit; }
+  .wall-form textarea::placeholder { color: inherit; opacity: 0.75; }
+  .wall-form .wall-brick:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .wall-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wall-pick button { width: 44px; height: 44px; background-size: 44px 44px; }
+  .wall-pick [aria-checked="true"] { outline: 4px solid var(--ink); outline-offset: 2px; }
+  .wall-send { display: flex; gap: 10px; }
+  .wall-send input, .wall-admin input { flex: 1; min-width: 0; background: #fff; border: 2px solid var(--ink); padding: 10px 14px; font-size: 16px; }
+  .wall-send button, .wall-done button, .wall-admin button { background: var(--ink); color: #fff; font-weight: 700; padding: 11px 22px 13px; }
+  .wall-send button:disabled, .wall-admin button:disabled { opacity: 0.55; }
+  .wall-trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .wall-form > p, .wall-admin > p { min-height: 1.8em; font-weight: 700; }
+  .wall-done { margin-top: 32px; max-width: 560px; display: grid; gap: 16px; justify-items: start; }
+  .wall-done .wall-brick { width: 100%; }
+  .wall { display: flex; flex-wrap: wrap; font-size: 17px; }
+  .wall li { flex: 1 1 auto; max-width: 100%; min-height: 128px; padding: 16px 18px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; background-size: 128px 128px; image-rendering: pixelated; box-shadow: inset 0 -8px 0 rgb(0 0 0 / 0.16), inset -4px 0 0 rgb(0 0 0 / 0.1); }
+  .wall li p { font-size: 1.12rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+  .wall li span { font-size: 15px; font-weight: 500; }
+  .wall-empty { text-align: center; font-weight: 700; font-size: 1.2rem; padding: 0 var(--pad) 56px; }
+  .wall-ground { height: 96px; background-size: 96px 96px; image-rendering: pixelated; }
+  .wall-admin form { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+  .wall-admin label { display: grid; gap: 6px; font-weight: 700; }
+  .wall-admin ul { margin-top: 20px; display: grid; gap: 16px; }
+  .wall-admin li { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .wall-admin li .wall-brick { flex: 1 1 320px; }
+  .foot-wall { display: inline-block; margin-top: 14px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
   .foot { background: var(--ink); color: #fff; padding: 48px var(--pad) 40px; }
   .foot > p { font-family: var(--display); font-weight: 900; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.25; }
   .foot small { display: block; margin-top: 36px; font-size: 15px; color: #b9b8c9; }

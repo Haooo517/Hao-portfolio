@@ -25,6 +25,7 @@ npm run dev
 | 履歷 PDF      | 把檔案放到 `public/resume.pdf` |
 | 首頁角色      | 換掉 `public/skin.png`（64 × 64 皮膚檔）；畫法在 `lib/skin.ts`，靜態圖是 `public/avatar.webp` |
 | 經歷          | `lib/timeline.ts`              |
+| 留言牆 | 審核在 `/wall/admin`（密碼是 `ADMIN_PASSWORD`），方塊種類在 `lib/wall-blocks.ts` |
 | 能力圖、喜歡的東西、證照 | `lib/about.ts` |
 | 簽到系統展示  | `public/demos/check-in/`，假資料在 `mock.js` |
 | OG 分享圖     | `app/opengraph-image.png`      |

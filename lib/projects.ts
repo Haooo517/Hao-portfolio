@@ -29,6 +29,7 @@ export type Project = {
   kind: Kind; // 作品頁的分類
   thumb?: string; // 只給作品列表用的縮圖；沒填就用 cover
   note?: string; // 詳細頁最下面的補充：合作者、未公開的原因、畫面來源等
+  film?: string; // 作品影片，/public 底下的 mp4；同名的 jpg 是封面
   gallery?: { src: string; alt: string; width: number; height: number }[];
 };
 
@@ -44,6 +45,7 @@ export const kinds: { id: Kind; label: string }[] = [
 export const projects: Project[] = [
   {
     slug: "c-lock-in",
+    film: "/work/c-lock-in.mp4",
     thumb: "/work/c-lock-thumb.webp",
     kind: "app",
     name: "C-Lock In",
@@ -55,7 +57,7 @@ export const projects: Project[] = [
     ],
     tech: ["SwiftUI", "SwiftData", "WidgetKit", "AlarmKit"],
     year: 2026,
-    note: "目前是 0.5.0，還沒上架，先裝在自己的手機上試用。上面的時鐘是照 app 重畫的網頁版。",
+    note: "目前是 0.5.0，還沒上架，先裝在自己的手機上試用。影片和上面的時鐘是照 app 的設計重畫的，行程是示範用的。",
   },
   {
     slug: "haomap",
