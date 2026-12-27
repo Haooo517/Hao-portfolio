@@ -47,7 +47,7 @@ export default function HomePage() {
       </section>
 
       <section className="band band-map">
-        <Image src="/work/haomap.webp" alt="好map 的畫面：大安森林公園一帶的地圖" fill sizes="100vw" />
+        <Image src="/work/haomap.webp" alt="Haomap 的畫面：大安森林公園一帶的地圖" fill sizes="100vw" />
         <Intro slug="haomap">
           <a href={get("haomap").demo} target="_blank" rel="noopener noreferrer" className="solid">打開地圖</a>
         </Intro>
