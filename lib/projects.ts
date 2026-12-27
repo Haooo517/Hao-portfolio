@@ -107,6 +107,7 @@ export const projects: Project[] = [
       "電腦放在家，人在外面也能用手機遙控開關服，朋友則有一個可以看線上人數和連線方式的頁面。",
     ],
     tech: ["Python", "pywebview", "Fabric", "Modrinth API", "Tailscale"],
+    github: "https://github.com/Haooo517/mc-server-tool",
     cover: "/work/mc-server-tool.webp",
     coverAspect: "1800/1140",
     year: 2026,
