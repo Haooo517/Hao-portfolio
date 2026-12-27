@@ -31,7 +31,7 @@ export const abilities: { title: string; color: string; items: { name: string; s
     color: "#4caf3a",
     items: [
       { name: "模型微調", score: 7, note: "正在研究怎麼讓語言模型聽懂音樂。" },
-      { name: "電腦視覺", score: 6, note: "車損、人員搜尋、動作偵測都碰過。" },
+      { name: "電腦視覺", score: 6, note: "車損、行人重識別、動作偵測都碰過。" },
       { name: "資料視覺化", score: 6, note: "把空污、吸菸和癌症疊在同一張地圖上。" },
       { name: "簡報", score: 9, note: "做過雙語簡報，內容和排版都自己來。" },
       { name: "中英翻譯", score: 9, note: "新生營的手冊、講稿和影片字幕。" },
