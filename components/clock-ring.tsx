@@ -40,6 +40,7 @@ export function ClockRing() {
   return (
     <div className="dial">
       <svg viewBox="0 0 300 300" aria-hidden="true">
+        <circle cx="150" cy="150" r="150" fill="#f5efe6" />
         <circle cx="150" cy="150" r="134" fill="none" stroke="#b9cba9" strokeWidth="3" />
         <g fill="none" strokeWidth="24" transform="rotate(-90 150 150)">
           {SLOTS.map((s) => (

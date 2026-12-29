@@ -39,30 +39,31 @@ export default async function ProjectPage({ params }: { params: Params }) {
   if (!project) notFound();
 
   return (
-    <article className="page">
+    <article>
       <ProjectHead project={project} />
+      <div className="page">
 
-      {slug === "c-lock-in" && <div className="stage stage-clock"><ClockRing /></div>}
+      {slug === "c-lock-in" && <div className="stage"><ClockRing /></div>}
 
       {project.cover && (
-        <Image
-          src={project.cover} alt={`${project.name}的畫面`} priority className="cover"
+        <div className="stage"><Image
+          src={project.cover} alt={`${project.name}的畫面`} priority className="shot"
           width={1200} height={Math.round(1200 / ratio(project.coverAspect))}
           unoptimized={project.cover.endsWith(".gif")} sizes="(min-width: 1100px) 1040px, 100vw"
-        />
+        /></div>
       )}
 
       {project.film && (
-        <video
-          className="cover" controls playsInline preload="none" width={1920} height={1080}
+        <div className="stage"><video
+          className="shot" controls playsInline preload="none" width={1920} height={1080}
           poster={project.film.replace(".mp4", ".jpg")} aria-label={`${project.name}的介紹影片，20 秒`}
         >
           <source src={project.film} type="video/mp4" />
-        </video>
+        </video></div>
       )}
 
       {project.gallery && (
-        <div className="gallery">
+        <div className="stage gallery">
           {project.gallery.map((g) => (
             <Image key={g.src} src={g.src} alt={g.alt} width={g.width} height={g.height} sizes="(min-width: 900px) 25vw, 50vw" />
           ))}
@@ -72,7 +73,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       <ProjectBody project={project} />
 
       {project.items && (
-        <section className="items">
+        <section className="cards">
           <h2>{project.items.length} 張地圖</h2>
           <ul>
             {project.items.map((m) => (
@@ -80,9 +81,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 <a href={m.url} target="_blank" rel="noopener noreferrer">
                   {m.cover && <Image src={m.cover} alt="" width={480} height={270} />}
                   <strong>{m.title.replace(/[【】]/g, "")}</strong>
-                  <span>{m.year}</span>
                 </a>
-                <p>{m.note}</p>
+                <p>{m.year}，{m.note}</p>
               </li>
             ))}
           </ul>
@@ -107,6 +107,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </div>
         </section>
       )}
+      </div>
     </article>
   );
 }

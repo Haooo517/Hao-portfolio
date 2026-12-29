@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageHead } from "@/components/page-head";
 
 export const metadata = { title: "近況" };
 
@@ -13,14 +14,15 @@ const now: { title: string; text: string; href?: string }[] = [
 
 export default function NowPage() {
   return (
-    <div className="page">
-      <h1>近況</h1>
-      <p className="lead">我現在在忙的事，{updated}更新。</p>
+    <>
+      <PageHead title="近況" lead={`我現在在忙的事，${updated}更新。`} />
+      <div className="page">
       <dl className="now">
         {now.map((n) => (
           <div key={n.title}><dt>{n.title}</dt><dd>{n.text} {n.href && <Link href={n.href}>{n.href === "/about" ? "看經歷" : "看作品"}</Link>}</dd></div>
         ))}
       </dl>
-    </div>
+      </div>
+    </>
   );
 }

@@ -26,7 +26,7 @@ export function ProjectIndex({ rows, kinds }: { rows: Row[]; kinds: { id: Kind; 
         {list.map((r) => (
           <li key={r.slug}>
             <Link href={`/projects/${r.slug}`}>
-              <span className={`thumb thumb-${r.kind}`}>
+              <span className="thumb">
                 {r.cover && <Image src={r.cover} alt="" fill sizes="160px" unoptimized={r.cover.endsWith(".gif")} />}
               </span>
               <span className="index-text">

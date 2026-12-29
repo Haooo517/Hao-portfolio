@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowLeft, KeyRound, Loader2 } from "lucide-react";
-import Link from "next/link";
+import { KeyRound, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { PageHead } from "@/components/page-head";
 import { UploadZone } from "@/components/upload-zone";
 
 const STORAGE_KEY = "hao_friend_code";
@@ -54,20 +54,9 @@ export default function SendPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-16">
-      <Link
-        href="/files"
-        className="inline-flex items-center gap-1.5 text-sm text-soft transition hover:text-ink"
-      >
-        <ArrowLeft className="h-4 w-4" /> 回到檔案
-      </Link>
-
-      <h1 className="mt-6">
-        傳檔案給我
-      </h1>
-      <p className="mt-3 text-lg text-soft">
-        傳檔案給我。檔案會直接進我的私密收件夾，只有我看得到。
-      </p>
+    <>
+      <PageHead title="傳檔案給我" lead="檔案會直接進我的私密收件夾，只有我看得到。" back={{ href: "/files", label: "回到檔案" }} />
+      <div className="page">
 
       {!verified ? (
         <form
@@ -75,7 +64,7 @@ export default function SendPage() {
             e.preventDefault();
             if (code.trim()) verify(code.trim());
           }}
-          className="mt-10 rounded-none border border-line bg-white p-6"
+          className="max-w-3xl rounded-none border border-line bg-white p-6"
         >
           <label className="flex items-center gap-2 text-sm font-medium text-ink">
             <KeyRound className="h-4 w-4" /> 暗號
@@ -116,7 +105,7 @@ export default function SendPage() {
           </p>
         </form>
       ) : (
-        <div className="mt-10 space-y-4">
+        <div className="max-w-3xl space-y-4">
           <UploadZone
             target="inbox"
             credentials={{ friendCode: code }}
@@ -131,6 +120,7 @@ export default function SendPage() {
           </button>
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }

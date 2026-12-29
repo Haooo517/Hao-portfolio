@@ -16,7 +16,7 @@ export const abilities: { title: string; color: string; items: { name: string; s
   },
   {
     title: "做東西",
-    color: "#2f6bff",
+    color: "#ff6a1a",
     items: [
       { name: "網頁", score: 8, note: "做過最多的就是網頁，作品頁大半都是。" },
       { name: "手機 app", score: 7, note: "C-Lock In、Haomap 和 Allcu。" },
@@ -28,7 +28,7 @@ export const abilities: { title: string; color: string; items: { name: string; s
   },
   {
     title: "研究與表達",
-    color: "#4caf3a",
+    color: "#ff6a1a",
     items: [
       { name: "模型微調", score: 7, note: "正在研究怎麼讓語言模型聽懂音樂。" },
       { name: "電腦視覺", score: 6, note: "車損、行人重識別、動作偵測都碰過。" },

@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export function Header() {
   const path = usePathname();
   return (
-    <header className={path === "/" ? "top top-home" : "top"}>
+    <header className="top">
       <Link href="/" className="top-name">
         <Image src={icon} alt="" width={32} height={32} unoptimized />
         {site.name}

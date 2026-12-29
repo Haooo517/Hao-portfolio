@@ -2,6 +2,7 @@ import Image from "next/image";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { Keyboard } from "@/components/keyboard";
+import { PageHead } from "@/components/page-head";
 import { Radar } from "@/components/radar";
 import { abilities, certificates, likes } from "@/lib/about";
 import { site } from "@/lib/site";
@@ -14,14 +15,11 @@ export default function AboutPage() {
   const hasResume = existsSync(join(process.cwd(), "public", "resume.pdf"));
   return (
     <>
-    <div className="page about-intro">
-      <div className="about-top">
-        <Image src="/avatar.webp" alt="張訓豪的 Minecraft 角色" width={600} height={600} priority sizes="240px" />
-        <div>
-          <h1>關於我</h1>
-          <p className="lead">念資工，做遊戲、app、地圖和研究，也教小朋友寫程式。</p>
-        </div>
-      </div>
+    <PageHead
+      title="關於我" lead="念資工，做遊戲、app、地圖和研究，也教小朋友寫程式。"
+      art={<Image src="/avatar.webp" alt="張訓豪的 Minecraft 角色" width={600} height={600} priority sizes="320px" />}
+    />
+    <div className="page">
       <div className="prose">
         <p>
           我做東西的起點不是程式，是 Minecraft。2019 年開始在巴哈姆特發表整人地圖，最開心的時刻是看實況主掉進我挖的洞裡。後來念了資工，才發現那些指令方塊拼出來的東西，其實就是程式。
@@ -32,13 +30,13 @@ export default function AboutPage() {
       </div>
     </div>
 
-    <section className="about-band abilities">
+    <section className="section abilities">
       <h2>能力圖</h2>
       <p>滿分 10 分。點一下名稱，看我做過什麼。</p>
       <div>{abilities.map((a) => <Radar key={a.title} {...a} />)}</div>
     </section>
 
-    <section className="about-band likes">
+    <section className="section sky likes">
       <h2>喜歡的東西</h2>
       <dl>
         {likes.map((g) => (
@@ -56,9 +54,9 @@ export default function AboutPage() {
       </dl>
     </section>
 
-    <section className="about-band keys"><Keyboard /></section>
+    <section className="section"><Keyboard /></section>
 
-    <section className="about-band food">
+    <section className="section orange food">
       <p>什麼蛋料理都吃，什麼海鮮都吃。</p>
       <h2>此生最恨鳳梨。</h2>
     </section>

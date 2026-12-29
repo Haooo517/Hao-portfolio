@@ -1,3 +1,4 @@
+import { PageHead } from "@/components/page-head";
 import { WallForm } from "@/components/wall-form";
 import { readWall } from "@/lib/wall";
 import { texture } from "@/lib/wall-blocks";
@@ -8,10 +9,10 @@ export const revalidate = 60;
 export default async function WallPage() {
   const notes = await readWall();
   return (
+    <>
+    <PageHead title="留言牆" lead="留一句話，選一塊方塊，一起把牆蓋高。" />
     <div className="wall-page">
       <div className="wall-top">
-        <h1>留言牆</h1>
-        <p className="lead">留一句話，選一塊方塊，一起把牆蓋高。</p>
         <WallForm />
       </div>
       {notes.length === 0 ? (
@@ -26,7 +27,7 @@ export default async function WallPage() {
           ))}
         </ol>
       )}
-      <div className="wall-ground" style={texture("grass")} />
     </div>
+    </>
   );
 }

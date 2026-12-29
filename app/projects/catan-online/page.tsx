@@ -7,8 +7,9 @@ export const metadata = { title: project.name, description: project.summary };
 
 export default function CatanPage() {
   return (
-    <article className="page page-wide">
+    <article>
       <ProjectHead project={project} hideDemo />
+      <div className="page">
       <p className="hint">點一下終端機，再輸入數字操作。地圖大約 100 個字寬，用電腦玩比較舒服。</p>
       <CatanTerminalLoader />
       <section className="prose">
@@ -21,6 +22,7 @@ export default function CatanPage() {
         </ol>
       </section>
       <ProjectBody project={project} />
+      </div>
     </article>
   );
 }

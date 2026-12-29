@@ -1,9 +1,9 @@
 "use client";
 
-import { ArrowLeft, KeyRound, Loader2, LogOut } from "lucide-react";
-import Link from "next/link";
+import { KeyRound, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { FileBrowser } from "@/components/file-browser";
+import { PageHead } from "@/components/page-head";
 import { UploadZone, buildAuthHeaders } from "@/components/upload-zone";
 
 const STORAGE_KEY = "hao_admin_password";
@@ -59,25 +59,16 @@ export default function AdminPage() {
 
   if (!verified) {
     return (
-      <div className="mx-auto max-w-3xl px-5 py-16">
-        <Link
-          href="/files"
-          className="inline-flex items-center gap-1.5 text-sm text-soft transition hover:text-ink"
-        >
-          <ArrowLeft className="h-4 w-4" /> 回到檔案
-        </Link>
-
-        <h1 className="mt-6">
-          檔案管理
-        </h1>
-        <p className="mt-3 text-lg text-soft">這頁只有我自己會用。</p>
+      <>
+      <PageHead title="檔案管理" lead="這頁只有我自己會用。" back={{ href: "/files", label: "回到檔案" }} />
+      <div className="page">
 
         <form
           onSubmit={(e) => {
             e.preventDefault();
             if (password.trim()) verify(password.trim());
           }}
-          className="mt-10 rounded-none border border-line bg-white p-6"
+          className="max-w-3xl rounded-none border border-line bg-white p-6"
         >
           <label className="flex items-center gap-2 text-sm font-medium text-ink">
             <KeyRound className="h-4 w-4" /> 管理員密碼
@@ -105,37 +96,20 @@ export default function AdminPage() {
           </button>
         </form>
       </div>
+      </>
     );
   }
 
   const authHeaders = buildAuthHeaders({ adminPassword: password });
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-16">
-      <div className="flex items-center justify-between gap-3">
-        <Link
-          href="/files"
-          className="inline-flex items-center gap-1.5 text-sm text-soft transition hover:text-ink"
-        >
-          <ArrowLeft className="h-4 w-4" /> 回到檔案
-        </Link>
-        <button
-          type="button"
-          onClick={logout}
-          className="inline-flex items-center gap-1.5 text-xs text-ink0 transition hover:text-ink"
-        >
-          <LogOut className="h-3.5 w-3.5" /> 登出
-        </button>
-      </div>
+    <>
+      <PageHead title="檔案管理" lead="Inbox 是朋友傳給你的，Public 是公開下載。" back={{ href: "/files", label: "回到檔案" }}>
+        <div className="links"><button type="button" onClick={logout}>登出</button></div>
+      </PageHead>
+      <div className="page">
 
-      <h1 className="mt-6">
-        檔案管理
-      </h1>
-      <p className="mt-3 text-soft">
-        管理 Vercel Blob 上的檔案。Inbox 是朋友傳給你的，Public 是公開下載。
-      </p>
-
-      <div className="mt-8 inline-flex gap-1 rounded-none border border-line bg-white p-1">
+      <div className="inline-flex gap-1 rounded-none border border-line bg-white p-1">
         {(["inbox", "public"] as const).map((t) => (
           <button
             key={t}
@@ -150,7 +124,7 @@ export default function AdminPage() {
                 : "text-soft hover:text-ink"
             }`}
           >
-            {t === "inbox" ? "INBOX · 收件夾" : "PUBLIC · 公開"}
+            {t === "inbox" ? "收件夾" : "公開"}
           </button>
         ))}
       </div>
@@ -168,8 +142,8 @@ export default function AdminPage() {
         />
       </div>
 
-      <h2 className="mt-12 font-display text-xl font-bold text-ink">
-        UPLOAD · 上傳到 {tab === "public" ? "公開" : "收件夾"}
+      <h2>
+        上傳到{tab === "public" ? "公開" : "收件夾"}
       </h2>
       <p className="mt-2 text-sm text-ink0">
         {tab === "public"
@@ -185,6 +159,7 @@ export default function AdminPage() {
           onUploaded={() => setRefresh((n) => n + 1)}
         />
       </div>
-    </div>
+      </div>
+    </>
   );
 }

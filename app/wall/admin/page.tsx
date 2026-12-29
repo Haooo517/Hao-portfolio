@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PageHead } from "@/components/page-head";
 import { texture, type Note } from "@/lib/wall-blocks";
 
 type Data = { pending: Note[]; approved: Note[] };
@@ -49,8 +50,9 @@ export default function WallAdmin() {
   );
 
   return (
+    <>
+    <PageHead title="審核留言" />
     <div className="page wall-admin">
-      <h1>審核留言</h1>
       {!data ? (
         <form onSubmit={(e) => { e.preventDefault(); load(); }}>
           <label>管理員密碼（和檔案管理同一組）
@@ -68,5 +70,6 @@ export default function WallAdmin() {
       )}
       <p role="alert">{message}</p>
     </div>
+    </>
   );
 }

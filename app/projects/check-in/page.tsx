@@ -7,10 +7,12 @@ export const metadata = { title: project.name, description: project.summary };
 
 export default function CheckInPage() {
   return (
-    <article className="page page-wide">
+    <article>
       <ProjectHead project={project} hideDemo />
-      <div className="stage stage-ci"><CheckInApp /></div>
+      <div className="page">
+      <div className="stage"><CheckInApp /></div>
       <ProjectBody project={project} />
+      </div>
     </article>
   );
 }

@@ -9,17 +9,21 @@ const get = (slug: string) => projects.find((p) => p.slug === slug)!;
 const MORE = ["gsat-paper", "graduation-card", "hao-portfolio"];
 const GAMES = ["one-night-werewolf", "snake-game-3d", "pong-game", "catan-online"];
 
-function Intro({ slug, children }: { slug: string; children?: React.ReactNode }) {
+/** 主打作品都用同一個版面：左邊文字，右邊一塊天空，東西放在裡面。 */
+function Feature({ slug, stage, children }: { slug: string; stage: React.ReactNode; children?: React.ReactNode }) {
   const p = get(slug);
   return (
-    <div className="band-text">
-      <h2>{p.name}</h2>
-      <p>{p.summary}</p>
-      <div className="links">
-        {children}
-        {slug !== "check-in" && <Link href={`/projects/${slug}`}>怎麼做的</Link>}
+    <article className="feature">
+      <div>
+        <h3>{p.name}</h3>
+        <p>{p.summary}</p>
+        <div className="links">
+          {children}
+          {slug !== "check-in" && <Link href={`/projects/${slug}`}>怎麼做的</Link>}
+        </div>
       </div>
-    </div>
+      <div className="stage">{stage}</div>
+    </article>
   );
 }
 
@@ -41,82 +45,60 @@ export default function HomePage() {
         <SkinFigure />
       </section>
 
-      <section className="band band-clock">
-        <ClockRing />
-        <Intro slug="c-lock-in" />
-      </section>
-
-      <section className="band band-map">
-        <Image src="/work/haomap.webp" alt="Haomap 的畫面：大安森林公園一帶的地圖" fill sizes="100vw" />
-        <Intro slug="haomap">
+      <section className="section features">
+        <h2>先看這幾個</h2>
+        <Feature slug="c-lock-in" stage={<ClockRing />} />
+        <Feature slug="haomap" stage={
+          <Image className="shot" src="/work/haomap.webp" alt="Haomap 的畫面：大安森林公園一帶的地圖" width={1600} height={1000} sizes="(min-width: 860px) 60vw, 90vw" />
+        }>
           <a href={get("haomap").demo} target="_blank" rel="noopener noreferrer" className="solid">打開地圖</a>
-        </Intro>
+        </Feature>
+        <Feature slug="allcu" stage={<ThemePhones />} />
+        <Feature slug="mc-server-tool" stage={
+          <Image className="shot" src="/work/mc-server-tool.webp" alt="MC 開服工具的主控台畫面，左邊是伺服器清單，右邊是執行中的紀錄" width={1800} height={1140} sizes="(min-width: 860px) 60vw, 90vw" />
+        } />
+        <Feature slug="check-in" stage={
+          <Image className="shot" src="/work/check-in-admin.webp" alt="簽到系統的後台，列出各學系的到場人數" width={1440} height={900} sizes="(min-width: 860px) 60vw, 90vw" />
+        }>
+          <Link href="/projects/check-in" className="solid">自己簽到看看</Link>
+        </Feature>
       </section>
 
-      <section className="band band-allcu">
-        <Intro slug="allcu" />
-        <ThemePhones />
-      </section>
-
-      <section className="band band-mc">
-        <Intro slug="mc-server-tool" />
-        <Image
-          src="/work/mc-server-tool.webp" alt="MC 開服工具的主控台畫面，左邊是伺服器清單，右邊是執行中的紀錄"
-          width={1800} height={1140} sizes="(min-width: 900px) 68vw, 100vw"
-        />
-      </section>
-
-      <section className="band band-ci">
-        <div className="ci-shots">
-          <Image src="/work/check-in-admin.webp" alt="簽到系統的後台，列出各學系的到場人數" width={1440} height={900} sizes="(min-width: 860px) 52vw, 90vw" />
-          <Image src="/work/check-in-front.webp" alt="新生用手機簽到的畫面" width={390} height={760} sizes="16vw" />
-        </div>
-        <Intro slug="check-in"><Link href="/projects/check-in" className="solid">自己簽到看看</Link></Intro>
-      </section>
-
-      <section className="games">
+      <section className="section cards">
         <h2>這些現在就能玩</h2>
-        <div className="games-grid">
-          {GAMES.map((slug) => {
-            const p = get(slug);
-            const inside = p.demo?.startsWith("/");
-            return (
-              <article key={slug}>
-                <a href={p.demo} {...(inside ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
-                  <span className="shot">
-                    <Image src={p.cover!} alt="" fill sizes="(min-width: 900px) 50vw, 100vw" />
-                  </span>
-                  <h3>{p.name}</h3>
-                </a>
-                <p>{p.summary}</p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="maps">
-        <div className="maps-text">
-          <h2>還不會寫程式的時候</h2>
-          <p>
-            2019 到 2022 年，我用指令方塊做了 {maps.length} 張整人、解謎和密室地圖。《整人手法記事簿》後來被收錄進阿神的書裡。
-          </p>
-          <div className="links"><Link href="/projects/minecraft-maps">看實況主受苦</Link></div>
-        </div>
         <ul>
-          {maps.map((m) => (
-            <li key={m.url}>
-              <a href={m.url} target="_blank" rel="noopener noreferrer">
-                <Image src={m.cover!} alt="" width={480} height={270} />
-                <span>{m.title.replace(/[【】]/g, "")}</span>
-                <span>{m.year}</span>
+          {GAMES.map(get).map((p) => (
+            <li key={p.slug}>
+              <a href={p.demo} {...(p.demo?.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
+                <Image src={p.cover!} alt="" width={640} height={400} />
+                <strong>{p.name}</strong>
               </a>
+              <p>{p.summary}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="rest">
+      <section className="section cards">
+        <h2>還不會寫程式的時候</h2>
+        <p className="lead">
+          2019 到 2022 年，我用指令方塊做了 {maps.length} 張整人、解謎和密室地圖。《整人手法記事簿》後來被收錄進阿神的書裡。
+        </p>
+        <div className="links"><Link href="/projects/minecraft-maps">看實況主受苦</Link></div>
+        <ul className="cards-tight">
+          {maps.map((m) => (
+            <li key={m.url}>
+              <a href={m.url} target="_blank" rel="noopener noreferrer">
+                <Image src={m.cover!} alt="" width={640} height={400} />
+                <strong>{m.title.replace(/[【】]/g, "")}</strong>
+              </a>
+              <p>{m.year}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="section cards">
         <h2>還有這些網頁</h2>
         <ul>
           {MORE.map(get).map((p) => (
@@ -128,10 +110,10 @@ export default function HomePage() {
               <p>{p.summary}</p>
             </li>
           ))}
+          <li className="cards-end">
+            <p>研究、課堂專題、翻譯和教學沒有東西可以點，寫在<Link href="/about" className="inline">經歷</Link>裡。</p>
+          </li>
         </ul>
-        <p className="rest-more">
-          研究、課堂專題、翻譯和教學沒有東西可以點，寫在<Link href="/about">經歷</Link>裡。
-        </p>
       </section>
     </>
   );
