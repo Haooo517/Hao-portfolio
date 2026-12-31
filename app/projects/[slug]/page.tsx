@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { CardDraw } from "@/components/card-draw";
 import { ClockRing } from "@/components/clock-ring";
+import { GeorgeGame } from "@/components/george-game";
 import { ProjectBody, ProjectHead } from "@/components/project-head";
 import { projects } from "@/lib/projects";
 
@@ -40,12 +42,14 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
   return (
     <article>
-      <ProjectHead project={project} />
+      <ProjectHead project={project} hideDemo={slug === "george"} />
       <div className="page">
 
       {slug === "c-lock-in" && <div className="stage"><ClockRing /></div>}
+      {slug === "george" && <div className="stage"><GeorgeGame /></div>}
+      {slug === "seekers-map" && <div className="stage"><CardDraw /></div>}
 
-      {project.cover && (
+      {project.cover && slug !== "george" && (
         <div className="stage"><Image
           src={project.cover} alt={`${project.name}的畫面`} priority className="shot"
           width={1200} height={Math.round(1200 / ratio(project.coverAspect))}
@@ -63,7 +67,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       )}
 
       {project.gallery && (
-        <div className="stage gallery">
+        <div className="stage gallery" data-wide={project.gallery[0].width > project.gallery[0].height || undefined}>
           {project.gallery.map((g) => (
             <Image key={g.src} src={g.src} alt={g.alt} width={g.width} height={g.height} sizes="(min-width: 900px) 25vw, 50vw" />
           ))}

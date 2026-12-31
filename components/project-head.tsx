@@ -4,10 +4,11 @@ import type { Project } from "@/lib/projects";
 export function ProjectHead({ project, hideDemo }: { project: Project; hideDemo?: boolean }) {
   return (
     <PageHead title={project.name} lead={project.summary} back={{ href: "/projects", label: "所有作品" }}>
-      {((project.demo && !hideDemo) || project.github) && <div className="links">
+      {((project.demo && !hideDemo) || project.github || project.download) && <div className="links">
         {project.demo && !hideDemo && (
           <a href={project.demo} target="_blank" rel="noopener noreferrer" className="solid">打開來用</a>
         )}
+        {project.download && <a href={project.download.href} className="solid">{project.download.label}</a>}
         {project.github && (
           <a href={project.github} target="_blank" rel="noopener noreferrer">看原始碼</a>
         )}

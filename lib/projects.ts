@@ -20,6 +20,7 @@ export type Project = {
   description?: string[]; // long-form paragraphs shown below the header on the detail page
   tech: string[];
   github?: string;
+  download?: { href: string; label: string };
   demo?: string;
   year: number;
   items?: ProjectItem[];
@@ -54,10 +55,28 @@ export const projects: Project[] = [
       "這個點子是某天睡不著的時候想到的：如果每天都要設定一個「明天的時鐘」，會不會比較有自制力？一整天是一個圓環，排好的時段有自己的顏色，沒排的就是一條細細的綠線，代表自由時間。",
       "時段到了會提醒，做完可以打卡，一週結束能回顧自己到底把時間花在哪。常用的日子可以存成範本，依星期幾自動套用；跨午夜的時段、桌面小工具、動態島倒數和 iPhone 行事曆匯入也都做了。",
       "介面上的開關、分頁、時間選擇器幾乎都是自己畫的，沒有用系統元件。圓環點一下會攤開成一條可以拖拉的時間線，光是這個動畫就來回改了很多次。",
+      "後來又做了六款儀表風格的錶面：駕駛艙、潛水錶、碼錶、藍圖、示波器，換一款整個 app 的刻度、指針和字體都會跟著換。最近一次改版則是反過來，把畫面上的說明文字刪掉一大半。",
     ],
     tech: ["SwiftUI", "SwiftData", "WidgetKit", "AlarmKit"],
     year: 2026,
-    note: "目前是 0.5.0，還沒上架，先裝在自己的手機上試用。影片和上面的時鐘是照 app 的設計重畫的，行程是示範用的。",
+    note: "目前是 0.6.0，還沒上架，先裝在自己的手機上試用。影片和上面的時鐘是照 app 的設計重畫的，行程是示範用的。",
+  },
+  {
+    slug: "george",
+    kind: "game",
+    name: "George",
+    summary: "你是一個滑鼠游標，要躲開越來越多的圓點。手機遊戲，這裡先放一個網頁試玩版。",
+    description: [
+      "以前很喜歡一款叫 Charles 的遊戲，後來它被下架了，就想自己往那個方向做一款。George 做過一版，放了一陣子，2026 年底整個重做。",
+      "圓點有轉彎的慣性，所以不是只能逃：繞著圈跑，它們會被拖成一團，再撿一個技能整片清掉，畫面中間會浮出你連續清了幾顆。數量一波一波往上，中間會留時間讓你喘。",
+      "手機版現在有 17 種技能、9 個主題。深海的敵人是魚和水母，太空的是行星和飛碟，貓咪主題丟過來的是毛線球。經典主題還是純圓點。",
+    ],
+    tech: ["Swift", "SpriteKit", "Canvas"],
+    demo: "/projects/george",
+    thumb: "/work/george.webp",
+    cover: "/work/george.webp",
+    year: 2026,
+    note: "上面是照手機版規則重寫的網頁試玩版，只有經典主題和三種技能。手機版還沒上架。",
   },
   {
     slug: "haomap",
@@ -99,19 +118,42 @@ export const projects: Project[] = [
   {
     slug: "mc-server-tool",
     kind: "app",
-    name: "MC 開服工具",
-    summary: "選版本、按開服，朋友就能連進來的 Minecraft 伺服器管理程式。",
+    name: "麥服",
+    summary: "選版本、按開服，朋友就能連進來的 Minecraft 伺服器管理程式。英文名叫 Blocky。",
     description: [
       "以前跟朋友開服，每換一個版本就要重裝 Java、改一堆設定檔。這個 Windows 程式把整件事變成按鈕：選好版本，它自己下載對應的 Java 和伺服器，套上我習慣的預設值就能開。",
       "舊地圖都收在存檔庫裡，換地圖前會自動備份。模組和資料包可以直接在程式裡搜尋安裝，伺服器開不起來時也會試著告訴你原因。",
       "電腦放在家，人在外面也能用手機遙控開關服，朋友則有一個可以看線上人數和連線方式的頁面。",
+      "本來只有自己用，後來開源放上 GitHub，中文英文都能切，有新版會自己更新。原本就叫「MC 開服工具」，麥服是後來才取的名字。",
     ],
     tech: ["Python", "pywebview", "Fabric", "Modrinth API", "Tailscale"],
     github: "https://github.com/Haooo517/mc-server-tool",
+    download: { href: "https://github.com/Haooo517/mc-server-tool/releases/latest/download/MC-Server-Tool.exe", label: "下載 Windows 版" },
     cover: "/work/mc-server-tool.webp",
-    coverAspect: "1800/1140",
+    coverAspect: "1860/1185",
     year: 2026,
     note: "畫面是程式的真實介面，伺服器和玩家名稱是示範資料。Minecraft 是 Mojang 的商標，這個工具和 Mojang、Microsoft 沒有關係。",
+  },
+  {
+    slug: "seekers-map",
+    kind: "game",
+    name: "躲貓貓 Seekers' Map",
+    summary: "用問題和地圖推理的 Minecraft 躲貓貓模組。問一題，地圖上就少一塊。",
+    description: [
+      "一個人躲，其他人找。尋找者輪流問「你頭上看得到天空嗎」「你在我 100 格內嗎」這種問題，答案會直接把地圖上不可能的地方塗掉，最後剩下的那一小塊就是答案。",
+      "被問的人也不是只能乖乖回答：每答一題就能抽牌，可以加時間、讓對方的地圖失靈、放一個假人，或丟一個挑戰過去，像是騎豬、做蛋糕、從 100 格高跳下來還要活著，做完之前不能再問。",
+      "現在有四十幾個問題和 69 張卡，其中 55 張是挑戰。等人躲好的時候可以玩踩地雷和貪食蛇，每回合結束會重播所有人的路線和線索。卡牌的稀有度是用自己做的調整網頁一張一張拖出來的。",
+    ],
+    tech: ["Java", "Fabric", "Minecraft 26.4.1"],
+    thumb: "/work/seekers-cards.webp",
+    year: 2026,
+    gallery: [
+      { src: "/work/seekers-questions.webp", alt: "尋找者的地圖和問題選單，暗掉的部分是已經排除的區域", width: 1280, height: 720 },
+      { src: "/work/seekers-cards.webp", alt: "躲藏者抽牌的畫面，三張牌裡最多選兩張", width: 1280, height: 720 },
+      { src: "/work/seekers-hide.webp", alt: "躲藏者在地圖上挑躲藏點", width: 1280, height: 720 },
+      { src: "/work/seekers-review.webp", alt: "回合結束後重播尋找者的路線和線索", width: 1280, height: 720 },
+    ],
+    note: "玩法的起點是 EightSidedSquare 的 Hide and Seek 模組，程式全部重寫。畫面是測試時的實際截圖。還沒公開下載。",
   },
   {
     slug: "check-in",

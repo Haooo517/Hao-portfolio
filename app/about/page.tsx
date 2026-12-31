@@ -4,7 +4,8 @@ import { join } from "node:path";
 import { Keyboard } from "@/components/keyboard";
 import { PageHead } from "@/components/page-head";
 import { Radar } from "@/components/radar";
-import { abilities, certificates, likes } from "@/lib/about";
+import { Shelf } from "@/components/shelf";
+import { abilities, certificates } from "@/lib/about";
 import { site } from "@/lib/site";
 import { timeline } from "@/lib/timeline";
 
@@ -38,23 +39,11 @@ export default function AboutPage() {
 
     <section className="section sky likes">
       <h2>喜歡的東西</h2>
-      <dl>
-        {likes.map((g) => (
-          <div key={g.title}>
-            <dt>{g.title}</dt>
-            <dd>
-              {g.items.map((i) => (
-                <span key={i.name} className="brick" style={{ background: g.color, color: g.light ? "var(--ink)" : "#fff" }}>
-                  <b>{i.name}</b>{i.note && <small>{i.note}</small>}
-                </span>
-              ))}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <p>每一樣都可以動手碰碰看。</p>
+      <Shelf />
     </section>
 
-    <section className="section"><Keyboard /></section>
+    <section className="section" id="keys"><Keyboard /></section>
 
     <section className="section orange food">
       <p>什麼蛋料理都吃，什麼海鮮都吃。</p>
